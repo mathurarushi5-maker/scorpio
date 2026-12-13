@@ -2,7 +2,7 @@
 
 A dark, playful, mystical website for people who feel everything: tarot, an oracle, a seer, games, and small rituals, held together by one gold-on-plum visual language.
 
-**[Original Claude prototype](https://claude.ai/artifact/GnUedPTechBL1fSKL2JZLL)** · **[Case study](docs/case-study.md)** · **[Hero explorations](explorations/hero-mocks.html)**
+**[Website](https://mathurarushi5-maker.github.io/scorpio/)** · **[Live hero explorations](https://mathurarushi5-maker.github.io/scorpio/explorations/hero-mocks.html)** · **[Case study](docs/case-study.md)** · **[Original Claude prototype](https://claude.ai/artifact/GnUedPTechBL1fSKL2JZLL)**
 
 Recreated from the supplied `files.zip`. Both supplied copies of `index.html` were byte-identical. The original inline SVG assets, fonts, palette, copy, five-room navigation, fourteen screens, and all six alternative hero mockups are preserved.
 
@@ -43,14 +43,14 @@ npm test
 
 The checks cover all fourteen screens at desktop and mobile sizes, room and keyboard-tab navigation, tarot spreads, the browser-only seer fallback, games, rituals, moon dates, and the six hero explorations.
 
-## Deploy on GitHub Pages
+## GitHub Pages hosting
 
-1. Push this repo to GitHub.
-2. In the repo, go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
+The repository is public and GitHub Pages is enabled from `main` at `/ (root)`. Pushing updates to `main` automatically rebuilds the site.
 
-This repository is private. GitHub Pages availability depends on the account's plan; the instructions above do not mean hosting is already enabled.
+- Website: https://mathurarushi5-maker.github.io/scorpio/
+- Hero explorations: https://mathurarushi5-maker.github.io/scorpio/explorations/hero-mocks.html
+
+Deployment settings and build status are available in **Settings → Pages**.
 
 ## Good to know
 
