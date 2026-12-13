@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scorpio hero mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--void:#0b0610;--halo:#e3cfa6;--pearl:#f3eaf1;--mist:#b3a5c2;--line:rgba(243,234,241,.16);
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:var(--void);background-image:radial-gradient(ellipse 60% 40% at 50% 0,rgba(227,207,166,.12),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 0,rgba(122,23,56,.28),transparent 70%);background-attachment:fixed;color:var(--pearl);font:500 1.2rem/1.6 "Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--void);z-index:5}
+header{width:min(1280px,100% - 2.5rem);margin:0 auto;padding:3rem 0 1.5rem}
+h1{font:400 clamp(2.6rem,7vw,4.6rem)/1 "Italiana",serif;margin:0 0 .6rem;background:linear-gradient(180deg,#fff6e0,#e3cfa6 55%,#b8975c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:var(--mist);font-style:italic;max-width:60ch;margin:0}
+.grid{width:min(1280px,100% - 2.5rem);margin:1rem auto 4rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(26,13,36,.45)}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 45%,rgba(60,28,70,.55),rgba(11,6,16,.9) 70%)}
+.stage svg{display:block;width:100%;height:auto}
+.meta{padding:1.1rem 1.4rem 1.4rem;border-top:1px solid var(--line)}
+.meta h2{font:400 1.9rem/1.1 "Italiana",serif;margin:0 0 .3rem;color:var(--halo)}
+.meta h2 b{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border:1px solid var(--halo);border-radius:50%;font-size:1.1rem;margin-right:.6rem;vertical-align:middle}
+.meta p{margin:0;color:var(--mist);font-size:1.1rem}
+.btn{margin-top:.8rem;font:500 1.05rem "Cormorant Garamond",serif;color:var(--pearl);background:rgba(227,207,166,.1);border:1px solid rgba(227,207,166,.7);padding:.5rem 1.2rem;border-radius:99px;cursor:pointer}
+.btn:hover{background:rgba(227,207,166,.2)}
+.uf{animation:none}
+.play .uf{animation:unf 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes unf{from{transform:rotate(-110deg);opacity:0}to{transform:rotate(var(--a));opacity:1}}
+@media(prefers-reduced-motion:reduce){.play .uf{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gpF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".6" stop-color="#f3eaf1" stop-opacity=".78"/><stop offset="1" stop-color="#e3cfa6" stop-opacity=".85"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e8b8"/><stop offset=".5" stop-color="#d1b06a"/><stop offset="1" stop-color="#8a6a30"/></linearGradient>
+  <radialGradient id="antg"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".35" stop-color="#e0607a" stop-opacity=".85"/><stop offset="1" stop-color="#7a1738" stop-opacity="0"/></radialGradient>
+  <radialGradient id="discBg"><stop offset="0" stop-color="#1d1029"/><stop offset="1" stop-color="#0d0714"/></radialGradient>
+  <radialGradient id="warm"><stop offset="0" stop-color="#e3cfa6" stop-opacity=".35"/><stop offset="1" stop-color="#e3cfa6" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs></svg>
+
+<header>
+  <h1>Hero mockups</h1>
+  <p>Six directions for the landing hero, each drawn with the same Scorpius constellation so you can compare them fairly. Tell me the number or numbers you like, and what you would change.</p>
+</header>
+<main class="grid" id="grid"></main>
+
+<script>
+const P=[[720,110],[690,165],[640,200],[610,260],[570,300],[555,360],[530,430],[490,490],[430,525],[370,520],[330,480],[310,430],[320,380],[360,350],[385,372],[685,255],[735,205]];
+const E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[2,15],[1,16]];
+const f1=n=>n.toFixed(1);
+
+/* constellation, mapped so its centre sits at cx,cy and scaled by s */
+function constel(cx,cy,s,o={}){
+  const op=o.op??1,X=p=>f1(cx+(p[0]-520)*s),Y=p=>f1(cy+(p[1]-318)*s);
+  let h=`<g opacity="${op}">`;
+  h+=E.map(e=>`<path d="M${X(P[e[0]])} ${Y(P[e[0]])}L${X(P[e[1]])} ${Y(P[e[1]])}" stroke="#f3eaf1" stroke-opacity=".85" stroke-width="1.3" stroke-linecap="round"/>`).join('');
+  P.forEach((p,i)=>{
+    if(i===4)h+=`<circle cx="${X(p)}" cy="${Y(p)}" r="${f1(30*s*1.2)}" fill="url(#antg)"/><circle cx="${X(p)}" cy="${Y(p)}" r="5.5" fill="#ffd9e0" filter="url(#glow)"/>`;
+    else h+=`<circle cx="${X(p)}" cy="${Y(p)}" r="${i===13||i===10?4.2:3}" fill="#f3eaf1" filter="url(#glow)"/>`;
+  });
+  if(o.labels)h+=`<text x="${f1(+X(P[4])+16)}" y="${f1(+Y(P[4])+5)}" font-family="Cormorant Garamond,serif" font-style="italic" font-size="16" fill="#e3cfa6">Antares</text>`;
+  return h+'</g>';
+}
+
+/* a real feather: pointed, curved, with a quill and angled barbs. Points along +x from 0,0 */
+function feather(L,w,o={}){
+  const curve=o.curve??.05,fill=o.fill||'url(#gpF)',sa=o.sa??.85;
+  const hw=t=>w*Math.pow(Math.sin(Math.PI*Math.pow(t,.78)),.62)*(1-.12*t),dr=t=>L*curve*t*t;
+  const N=26,top=[],bot=[];
+  for(let i=0;i<=N;i++){const t=i/N;top.push([t*L,dr(t)-hw(t)]);bot.push([t*L,dr(t)+hw(t)])}
+  const pts=top.concat(bot.reverse()),d='M'+pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z';
+  let bd='';
+  for(let t=.1;t<.9;t+=.05){const bx=t*L,by=dr(t),t2=Math.min(t+.12,.985),ex=t2*L;bd+=`M${f1(bx)} ${f1(by)}L${f1(ex)} ${f1(dr(t2)-hw(t2)*.95)}M${f1(bx)} ${f1(by)}L${f1(ex)} ${f1(dr(t2)+hw(t2)*.95)}`}
+  let q='M0 0';for(let i=1;i<=12;i++){const t=i/12*1.01;q+=`L${f1(t*L)} ${f1(dr(t))}`}
+  return `<path d="${d}" fill="${fill}" stroke="#e3cfa6" stroke-opacity="${sa}" stroke-width=".9" stroke-linejoin="round"/><path d="${bd}" stroke="#fff" stroke-opacity=".55" stroke-width=".55" fill="none"/><path d="${q}" stroke="#d9bf84" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+}
+/* a wing: rows of feathers fanned from the shoulder (0,0) on the +x side */
+function wing(rows,anim){
+  let h='',k=0;
+  rows.forEach(r=>{for(let i=r.n-1;i>=0;i--){
+    const t=i/(r.n-1),ang=r.a0+(r.a1-r.a0)*t,L=r.l0+(r.l1-r.l0)*Math.sin(Math.PI*(.12+.76*t)),w=L*r.wf;
+    h+=`<g class="${anim?'uf':''}" style="--a:${f1(ang)}deg;--d:${(k*.045).toFixed(2)}s;transform:rotate(${f1(ang)}deg)">${feather(L,w,{curve:r.curve})}</g>`;k++;
+  }});
+  return h;
+}
+function ring(cx,cy,r,fo=.96){
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#discBg)" fill-opacity="${fo}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3cfa6" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${r+12}" fill="none" stroke="#e3cfa6" stroke-width=".8" stroke-dasharray="2 7" opacity=".6"/>`;
+}
+function stars(W,H,n,seed){let s=seed,h='';const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++)h+=`<circle cx="${f1(r()*W)}" cy="${f1(r()*H)}" r="${f1(.4+r()*1.1)}" fill="#f3eaf1" opacity="${f1(.2+r()*.5)}"/>`;return h}
+const svg=(W,H,body,seed,extra='')=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mockup" ${extra}>${stars(W,H,60,seed)}${body}</svg>`;
+
+/* 1 and 2: folded angel wings that unfurl */
+function mockA(){
+  const cx=420,cy=225,r=160;
+  const rows=[{n:8,a0:-58,a1:36,l0:150,l1:255,wf:.15,curve:.07},{n:7,a0:-50,a1:28,l0:105,l1:180,wf:.17,curve:.07},{n:7,a0:-40,a1:20,l0:62,l1:112,wf:.2,curve:.06}];
+  let w='';[1,-1].forEach(sx=>{w+=`<g transform="translate(${cx+sx*112} ${cy-14}) scale(${sx} 1)">${wing(rows,true)}</g>`});
+  return svg(840,460,`<ellipse cx="${cx}" cy="${cy}" rx="380" ry="170" fill="url(#warm)" opacity=".55"/>${w}${ring(cx,cy,r)}${constel(cx,cy,.58)}`,11,'class="play" id="svgA"');
+}
+/* 3: feathered halo */
+function mockB(){
+  const cx=360,cy=230,r=122;let f='',inner='';const n=36;
+  for(let k=0;k<n;k++){const a=k/n*360,long=k%2===0,j=.94+.12*Math.abs(Math.sin(k*12.99)),L=(long?108:76)*j;inner+=`<g transform="translate(${cx} ${cy}) rotate(${f1(a+5)}) translate(${r-10} 0)">${feather(L*.62,L*.62*.14,{curve:.03,sa:.6})}</g>`;f+=`<g transform="translate(${cx} ${cy}) rotate(${f1(a)}) translate(${r-6} 0)">${feather(L,L*.13,{curve:.03})}</g>`}
+  return svg(720,460,`<circle cx="${cx}" cy="${cy}" r="230" fill="url(#warm)" opacity=".5"/>${inner}${f}${ring(cx,cy,r,.98)}${constel(cx,cy,.5)}`,23);
+}
+/* 4: winged scorpion */
+function mockC(){
+  const cx=360,cy=262;
+  const rows=[{n:8,a0:-64,a1:16,l0:150,l1:255,wf:.14,curve:.06},{n:7,a0:-54,a1:10,l0:100,l1:175,wf:.16,curve:.06}];
+  let wings='';[1,-1].forEach(sx=>{wings+=`<g transform="translate(${cx+sx*22} ${cy-10}) scale(${sx} 1)">${wing(rows)}</g>`});
+  const bez=(p,t)=>{const u=1-t;return[u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]]};
+  const t1=[[360,372],[356,460],[490,456],[484,350]],t2=[[484,350],[478,290],[444,250],[410,216]];
+  const pts=[];for(let i=0;i<14;i++)pts.push(bez(t1,i/14));for(let i=0;i<=14;i++)pts.push(bez(t2,i/14));
+  let tail='';pts.forEach((p,i)=>{const r=17-9*(i/pts.length);tail+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="url(#gold)" stroke="#6b5224" stroke-width="1"/>`});
+  const a=pts[pts.length-2],b=pts[pts.length-1],ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  const sting=`<g transform="translate(${f1(b[0])} ${f1(b[1])}) rotate(${f1(ang)})"><path d="M-2 -7C10 -8 22 -2 34 6C20 6 8 8 -2 7Z" fill="url(#gold)" stroke="#6b5224" stroke-width="1"/><circle cx="33" cy="6" r="2.4" fill="#e0607a" filter="url(#glow)"/></g>`;
+  let abd='';for(let i=0;i<5;i++){const w=60-i*7,y=300+i*15;abd+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="17" rx="8" fill="url(#gold)" stroke="#6b5224" stroke-width="1"/>`}
+  const claw=`<path d="M340 250C316 244 298 226 294 204" stroke="url(#gold)" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(292 188) rotate(-14)"><ellipse rx="14" ry="20" fill="url(#gold)" stroke="#6b5224" stroke-width="1"/><path d="M-12 -12C-22 -34 -14 -58 4 -70C2 -52 0 -34 2 -14Z" fill="url(#gold)" stroke="#6b5224" stroke-width="1"/><path d="M4 -14C16 -32 26 -50 20 -68C8 -60 -2 -44 -4 -24Z" fill="url(#gold)" stroke="#6b5224" stroke-width="1"/></g>`;
+  const legs=[[[330,250],[296,226],[266,238]],[[328,264],[290,254],[258,280]],[[328,278],[290,286],[262,316]],[[332,292],[298,316],[278,352]]].map(l=>`<path d="M${l[0].join(' ')}L${l[1].join(' ')}L${l[2].join(' ')}" stroke="url(#gold)" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  const half=`${claw}${legs}`;
+  const body=`<ellipse cx="${cx}" cy="270" rx="37" ry="42" fill="url(#gold)" stroke="#6b5224" stroke-width="1.2"/><ellipse cx="${cx}" cy="238" rx="22" ry="17" fill="url(#gold)" stroke="#6b5224" stroke-width="1.2"/><circle cx="352" cy="232" r="2.2" fill="#2a1639"/><circle cx="368" cy="232" r="2.2" fill="#2a1639"/><path d="M360 246V300M344 270Q360 262 376 270" stroke="#6b5224" stroke-width="1" fill="none" opacity=".6"/><circle cx="${cx}" cy="272" r="22" fill="url(#antg)"/><circle cx="${cx}" cy="272" r="7.5" fill="#ff9aae" stroke="#fff" stroke-opacity=".6" filter="url(#glow)"/>`;
+  return svg(720,520,`<ellipse cx="${cx}" cy="${cy}" rx="320" ry="220" fill="url(#warm)" opacity=".45"/><circle cx="${cx}" cy="${cy}" r="215" fill="none" stroke="#e3cfa6" stroke-width="1" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="227" fill="none" stroke="#e3cfa6" stroke-width=".7" stroke-dasharray="2 7" opacity=".4"/>${constel(cx,cy,.72,{op:.28})}${wings}${tail}${sting}${abd}<g>${half}</g><g transform="translate(720 0) scale(-1 1)">${half}</g>${body}`,37);
+}
+/* 5: rose window */
+function mockD(){
+  const cx=320,cy=230,rad=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],fill=['rgba(122,23,56,.5)','rgba(227,207,166,.2)','rgba(110,60,160,.42)'];
+  let h=`<circle cx="${cx}" cy="${cy}" r="260" fill="url(#warm)" opacity=".6"/><circle cx="${cx}" cy="${cy}" r="212" fill="#0d0714"/>`;
+  for(let k=0;k<12;k++){
+    const a=k*Math.PI/6-Math.PI/2,half=.2,R1=116,R2=198,b1=rad(R1,a-half),b2=rad(R1,a+half),tip=rad(R2,a),c1=rad(166,a-half*1.45),c2=rad(166,a+half*1.45);
+    h+=`<path d="M${f1(b1[0])} ${f1(b1[1])}Q${f1(c1[0])} ${f1(c1[1])} ${f1(tip[0])} ${f1(tip[1])}Q${f1(c2[0])} ${f1(c2[1])} ${f1(b2[0])} ${f1(b2[1])}Z" fill="${fill[k%3]}" stroke="#e3cfa6" stroke-width="1.3"/>`;
+    const m=rad(150,a),m2=rad(176,a);
+    h+=`<circle cx="${f1(m[0])}" cy="${f1(m[1])}" r="12" fill="none" stroke="#e3cfa6" stroke-width="1"/><circle cx="${f1(m2[0])}" cy="${f1(m2[1])}" r="3.4" fill="#e3cfa6"/>`;
+    const s1=rad(112,a+Math.PI/12),s2=rad(204,a+Math.PI/12);h+=`<path d="M${f1(s1[0])} ${f1(s1[1])}L${f1(s2[0])} ${f1(s2[1])}" stroke="#e3cfa6" stroke-width=".7" opacity=".7"/>`;
+    const q=rad(106,a);h+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="3" fill="#e3cfa6"/>`;
+  }
+  h+=`<circle cx="${cx}" cy="${cy}" r="208" fill="none" stroke="#e3cfa6" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="200" fill="none" stroke="#e3cfa6" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="112" fill="url(#discBg)" stroke="#e3cfa6" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="119" fill="none" stroke="#e3cfa6" stroke-width=".8" opacity=".7"/>`;
+  return svg(640,460,h+constel(cx,cy,.36),41);
+}
+/* 6: moon pool */
+function mockE(){
+  const W=720,H=460,hz=270,mx=360,my=138;let refl='';
+  for(let i=0;i<12;i++)refl+=`<ellipse cx="${f1(mx+Math.sin(i*1.7)*4)}" cy="${hz+10+i*14}" rx="${f1(86*(1-i*.055))}" ry="2.2" fill="#e3cfa6" opacity="${f1(.55-i*.042)}"/>`;
+  const rip=[30,50,72].map((rx,i)=>`<ellipse cx="560" cy="372" rx="${rx}" ry="${f1(rx*.2)}" fill="none" stroke="#e3cfa6" stroke-width=".9" opacity="${f1(.5-i*.14)}"/>`).join('');
+  const rip2=[18,32].map((rx,i)=>`<ellipse cx="170" cy="414" rx="${rx}" ry="${f1(rx*.2)}" fill="none" stroke="#e3cfa6" stroke-width=".8" opacity="${f1(.4-i*.15)}"/>`).join('');
+  const defs=`<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0610"/><stop offset="1" stop-color="#2d1436"/></linearGradient><linearGradient id="watG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241230"/><stop offset="1" stop-color="#090410"/></linearGradient><radialGradient id="moonG" cx=".4" cy=".35"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#eadfc4"/><stop offset="1" stop-color="#b3a37c"/></radialGradient><linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fadeM"><rect x="0" y="${hz}" width="${W}" height="190" fill="url(#fadeG)"/></mask><filter id="rip" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+  const body=`${defs}<rect width="${W}" height="${hz}" fill="url(#skyG)"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#watG)"/>${stars(W,hz,70,5)}<circle cx="${mx}" cy="${my}" r="170" fill="url(#warm)"/><circle cx="${mx}" cy="${my}" r="88" fill="url(#moonG)" opacity=".9"/><g fill="#7b7059" opacity=".3" filter="url(#glow)"><ellipse cx="338" cy="118" rx="20" ry="14"/><ellipse cx="378" cy="150" rx="22" ry="16"/><ellipse cx="344" cy="162" rx="14" ry="9"/></g>${constel(mx,my,.5)}<ellipse cx="${mx}" cy="${hz}" rx="300" ry="12" fill="url(#warm)"/><path d="M0 ${hz}H${W}" stroke="#e3cfa6" stroke-opacity=".3"/>${refl}<g mask="url(#fadeM)" filter="url(#rip)" opacity=".6"><g transform="translate(0 ${2*hz}) scale(1 -1)">${constel(mx,my,.5)}</g></g>${rip}${rip2}<g transform="translate(520 366) rotate(-14) scale(1 .5)">${feather(96,14,{curve:.03})}</g><g transform="translate(142 412) rotate(8) scale(1 .5)">${feather(60,9,{curve:.03})}</g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mockup">${body}</svg>`;
+}
+/* 7: a single feather */
+function mockF(){
+  const cx=360,cy=230,r=150;
+  return svg(720,460,`<circle cx="${cx}" cy="${cy}" r="250" fill="url(#warm)" opacity=".5"/><g transform="translate(80 412) rotate(-30)">${feather(650,40,{curve:.1})}</g>${ring(cx,cy,r,.55)}${constel(cx,cy,.55)}`,53);
+}
+const MOCKS=[
+ [mockA,'Folded wings that unfurl','Real pointed feathers with quills and barbs, fanned in three rows like a wing. The roots tuck behind the halo, so there is no glowing hotspot. On load they open feather by feather.','<button class="btn" id="replay" type="button">Replay the unfurl</button>'],
+ [mockB,'A feathered halo','The side wings go. Two rings of long feathers radiate outward from the halo like a crown or a sunburst. Calm, symmetrical, and holy.',''],
+ [mockC,'The winged scorpion','A drawn gold scorpion with Antares as its heart, wings rising from its back, and the star map faint behind it. The most literal and the most memorable.',''],
+ [mockD,'Rose window','Gold tracery in garnet, plum, and champagne glass, with the constellation as the centre. Echoes the arches on your doorways and tarot cards. Less angelic, more cathedral.',''],
+ [mockE,'Moon pool','Scorpio is water. A moon over still water, the constellation rippling in the reflection, and loose feathers floating on the surface.',''],
+ [mockF,'One feather','No wings. The halo and constellation, with a single ghosted feather crossing the whole scene. The quietest option, so the doorways below do the talking.','']
+];
+const grid=document.getElementById('grid');
+MOCKS.forEach(([fn,t,d,x],i)=>{
+  const c=document.createElement('article');c.className='card';
+  c.innerHTML=`<div class="stage">${fn()}</div><div class="meta"><h2><b>${i+1}</b>${t}</h2><p>${d}</p>${x}</div>`;
+  grid.appendChild(c);
+});
+const rp=document.getElementById('replay');
+if(rp)rp.addEventListener('click',()=>{const s=document.getElementById('svgA');s.classList.remove('play');void s.getBoundingClientRect();s.classList.add('play')});
+</script>
+</body>
+</html>

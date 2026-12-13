@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scorpio: the veil, the star, the sting</title>
+<meta name="description" content="A dark, mystical site for Scorpios: tarot, an oracle, a seer, games, and rituals.">
+<meta name="theme-color" content="#0b0610">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --void:#0b0610; --plum:#1a0d24; --plum2:#2a1639; --garnet:#7a1738; --ember:#e0607a;
+  --pearl:#f3eaf1; --halo:#e3cfa6; --mist:#b3a5c2; --line:rgba(243,234,241,.16);
+  --display:"Italiana","Cormorant Garamond",Georgia,serif;
+  --text:"Cormorant Garamond",Georgia,serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);height:100%}
+body{
+  margin:0;min-height:100%;color:var(--pearl);background-color:var(--void);
+  background-image:radial-gradient(ellipse 60% 40% at 50% 8%,rgba(227,207,166,.13),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 0%,rgba(122,23,56,.28),transparent 70%),radial-gradient(ellipse 70% 60% at 85% 70%,rgba(42,22,57,.7),transparent 70%);
+  background-attachment:fixed;
+  font:500 1.2rem/1.65 var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--void)}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--halo);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(11,6,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{width:min(1180px,100% - 2rem);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.7rem;text-decoration:none;letter-spacing:.02em}
+.brand svg{width:34px;height:34px}
+nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .navb{border:0;background:none;font-family:inherit;cursor:pointer;padding:.45rem .8rem;text-decoration:none;color:var(--mist);font-size:1.1rem;white-space:nowrap;border-radius:99px;transition:color .2s,background .2s}
+nav .navb:hover{color:var(--pearl);background:rgba(243,234,241,.07)}
+
+/* shared */
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h2{font:400 clamp(2.5rem,6.5vw,4.4rem)/1.05 var(--display);margin:0 0 .6rem;letter-spacing:.01em}
+h1,h2{background:linear-gradient(180deg,#fff6e0 0%,#e3cfa6 55%,#b8975c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lede{color:var(--mist);font-style:italic;font-size:1.3rem;max-width:44ch;margin:0 0 2.5rem}
+h3{font:400 1.7rem/1.2 var(--display);margin:0 0 .4rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:500 1.15rem/1 var(--text);color:var(--pearl);background:rgba(227,207,166,.1);border:1px solid rgba(227,207,166,.75);padding:.85rem 1.5rem;border-radius:99px;cursor:pointer;text-decoration:none;transition:background .25s,box-shadow .25s,transform .15s}
+.btn:hover{background:rgba(227,207,166,.16);box-shadow:0 0 28px rgba(227,207,166,.22)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{border-color:var(--line);color:var(--mist);background:transparent}
+.btn.ghost:hover{color:var(--pearl);border-color:rgba(243,234,241,.4);box-shadow:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+input[type=text],textarea{width:100%;font:500 1.2rem/1.5 var(--text);color:var(--pearl);background:rgba(243,234,241,.04);border:0;border-bottom:1px solid rgba(227,207,166,.5);padding:.8rem .9rem;border-radius:8px 8px 0 0}
+input::placeholder,textarea::placeholder{color:#8a7b9a;font-style:italic}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.note{color:var(--mist);font-style:italic;min-height:1.7em;margin:.8rem 0 0}
+
+/* hero */
+.hero{overflow-x:clip;min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 0 3rem;--px:0;--py:0}
+.stage{width:min(100vw,960px);margin-bottom:-2.2rem}
+.stage svg{width:100%;height:auto;display:block;overflow:visible}
+#par{transform:translate(calc(var(--px)*1.4px),calc(var(--py)*1.4px))}
+.cline{fill:none;stroke:var(--pearl);stroke-width:1.3;stroke-linecap:round;opacity:.8;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s ease-out forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cstar{fill:var(--pearl);opacity:0;animation:appear .6s ease-out forwards;animation-delay:var(--d)}
+@keyframes appear{to{opacity:1}}
+.antares{transform-box:fill-box;transform-origin:center;animation:appear .6s ease-out forwards,pulse 3.6s ease-in-out 2.2s infinite;animation-delay:var(--d),2.2s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.clabel{font:italic 500 19px var(--text);fill:var(--halo);opacity:0;animation:appear 1s ease-out 2.4s forwards}
+.hero h1{font:400 clamp(4.2rem,15vw,9.5rem)/.95 var(--display);margin:0;letter-spacing:.03em;position:relative;filter:drop-shadow(0 0 26px rgba(227,207,166,.3))}
+.tag{font-size:clamp(1.3rem,3vw,1.7rem);font-style:italic;margin:1.2rem 0 .3rem}
+.dates{color:var(--mist);margin:0 0 2rem;font-size:1.1rem}
+
+/* omen */
+.omen{padding:2.2rem 0;border-block:1px solid var(--line);background:rgba(26,13,36,.45)}
+.omen .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.2rem 3rem;align-items:center}
+.omen h3{margin:0}
+.omen dl{display:flex;flex-wrap:wrap;gap:1rem 2.8rem;margin:0}
+.omen dt{color:var(--mist);font-size:1rem;font-style:italic}
+.omen dd{margin:0;font:400 1.7rem/1.2 var(--display);color:var(--halo)}
+.omen p{grid-column:1/-1;margin:0;color:var(--mist);font-style:italic}
+@media(max-width:640px){.omen .wrap{grid-template-columns:1fr}}
+
+/* tarot */
+.spread{display:flex;justify-content:center;gap:clamp(.8rem,3vw,2.2rem);margin:1rem 0 1.5rem}
+.slot{display:flex;flex-direction:column;align-items:center;gap:.8rem;flex:0 1 200px}
+.slot figcaption{text-align:center;font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.slot figcaption small{display:block;font:italic 500 1rem var(--text);color:var(--mist);margin-top:.2rem}
+.tcard{all:unset;box-sizing:border-box;width:100%;aspect-ratio:2/3.3;perspective:900px;cursor:pointer;border-radius:14px}
+.tcard:focus-visible{outline:2px solid var(--halo);outline-offset:4px}
+.inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.tcard.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.back{background:linear-gradient(160deg,#2a1639,#12091b);border:1px solid rgba(227,207,166,.55);justify-content:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.back::before{content:"";position:absolute;inset:8px;border:1px solid rgba(227,207,166,.28);border-radius:8px}
+.back svg{width:78%;opacity:.9}
+.front{transform:rotateY(180deg);background:linear-gradient(170deg,#2d1840,#12091b);color:var(--halo);border:1px solid rgba(227,207,166,.75);padding:.7rem .5rem .6rem;justify-content:space-between;box-shadow:0 0 50px rgba(227,207,166,.3),0 18px 50px rgba(0,0,0,.55)}
+.front::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,207,166,.3);border-radius:9px;pointer-events:none}
+.front .num{font:400 1rem var(--display);letter-spacing:.2em;position:relative}
+.front .art{width:78%;aspect-ratio:120/140;border:1px solid rgba(227,207,166,.55);border-radius:999px 999px 6px 6px;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(227,207,166,.26),rgba(11,6,16,.1) 72%);position:relative}
+.front .art svg{display:block;width:100%;height:100%}
+.art .a{fill:none;stroke:#e3cfa6;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.art .ad{fill:rgba(227,207,166,.16);stroke:#e3cfa6;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.art .f{fill:#e3cfa6;stroke:none}
+.art .fp{fill:#f3eaf1;stroke:#e3cfa6;stroke-width:.8}
+.art .fr{fill:#e0607a;stroke:#f3b0bd;stroke-width:.6}
+.art .k{fill:#2a1639;stroke:none}
+.art .ak{fill:none;stroke:#2a1639;stroke-width:1.4;stroke-linecap:round}
+.art .gnd{fill:#1a0d24;stroke:#e3cfa6;stroke-width:1}
+.art .dim{opacity:.5}
+.front.rev .art svg{transform:rotate(180deg)}
+.front .name{font:400 clamp(1rem,2.6vw,1.35rem)/1.05 var(--display);text-align:center;position:relative}
+.front .revtag{font:italic 500 .85rem var(--text);color:var(--ember);min-height:1em;position:relative}
+.sigil circle,.sigil path{fill:none;stroke:var(--halo);stroke-width:1}
+.sigil .fillme{fill:var(--halo);stroke:none}
+.slot.shuffling{animation:shuf .85s ease-in-out}
+@keyframes shuf{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translate(-14px,-10px) rotate(-5deg)}40%{transform:translate(12px,6px) rotate(4deg)}60%{transform:translate(-8px,-6px) rotate(-3deg)}80%{transform:translate(6px,3px) rotate(2deg)}}
+.tcontrols{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end;max-width:640px;margin-bottom:2rem}
+.tcontrols .qwrap{flex:1 1 280px}
+.reading{max-width:68ch;margin:1.5rem auto 0;border-top:1px solid var(--line);padding-top:1.5rem}
+.reading h3 small{font:italic 500 1.05rem var(--text);color:var(--ember);margin-left:.4rem}
+.reading p{margin:0 0 1.2rem}
+.reading .ask{color:var(--mist);font-style:italic}
+.reading .close{font-style:italic;color:var(--halo)}
+
+/* oracle */
+.oracle{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.orbwrap{display:grid;place-items:center;position:relative;padding:1.2rem}
+.orbwrap::before{content:"";position:absolute;inset:0;border:1px dashed rgba(227,207,166,.35);border-radius:50%}
+.orb{all:unset;box-sizing:border-box;--s:clamp(230px,60vw,340px);width:var(--s);height:var(--s);border-radius:50%;position:relative;cursor:pointer;
+  background:radial-gradient(circle at 32% 24%,#6a5880 0,#24153a 16%,#0a0612 55%,#000 100%);
+  box-shadow:0 0 0 1px rgba(227,207,166,.4),0 0 70px rgba(122,23,56,.5),inset -22px -34px 70px rgba(0,0,0,.85)}
+.orb::after{content:"";position:absolute;left:16%;top:9%;width:26%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.55),transparent 70%);transform:rotate(-28deg)}
+.orb:focus-visible{outline:2px solid var(--halo);outline-offset:8px}
+.orb.shaking{animation:shake .9s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-3px,0) rotate(-3deg)}20%,80%{transform:translate(6px,-4px) rotate(5deg)}30%,50%,70%{transform:translate(-10px,5px) rotate(-7deg)}40%,60%{transform:translate(10px,-5px) rotate(7deg)}}
+.win{position:absolute;inset:26%;border-radius:50%;display:grid;place-items:center;text-align:center;padding:9%;z-index:2;
+  background:radial-gradient(circle,#2e1d55,#0b0720 72%);box-shadow:inset 0 0 26px #000,0 0 0 1px rgba(227,207,166,.28);font:italic 500 clamp(.9rem,2.8vw,1.15rem)/1.25 var(--text);color:var(--halo);transition:opacity .4s}
+.win.idle{font:400 clamp(2.4rem,9vw,3.6rem) var(--display);color:rgba(227,207,166,.75)}
+.win.y{color:var(--halo)} .win.m{color:var(--mist)} .win.n{color:var(--ember)}
+.win.fade{opacity:0}
+.oracle h3{margin-bottom:1rem}
+
+/* whispers */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chip{font:500 1.1rem var(--text);color:var(--mist);background:transparent;border:1px solid var(--line);padding:.4rem 1.1rem;border-radius:99px;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--pearl)}
+.chip[aria-pressed=true]{color:var(--void);background:var(--halo);border-color:var(--halo)}
+.quote{font:italic 500 clamp(1.8rem,4.6vw,3rem)/1.25 var(--text);margin:0 0 2rem;max-width:26em;min-height:3.8em;transition:opacity .35s,transform .35s}
+.quote.out{opacity:0;transform:translateY(8px)}
+.quote cite{display:block;font:400 1.1rem var(--text);color:var(--ember);margin-top:.8rem;font-style:italic}
+.kept{margin-top:3rem;max-width:60ch}
+.kept ul{list-style:none;padding:0;margin:.8rem 0 0}
+.kept li{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--line);font-style:italic}
+.kept li button{all:unset;cursor:pointer;color:var(--mist);font-size:1rem;white-space:nowrap}
+.kept li button:hover,.kept li button:focus-visible{color:var(--ember)}
+
+/* games */
+.tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line);margin-bottom:2rem;overflow-x:auto}
+.tab{font:400 1.5rem var(--display);color:var(--mist);background:none;border:0;border-bottom:2px solid transparent;padding:.6rem 1.2rem;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--pearl);border-bottom-color:var(--halo)}
+.gp{max-width:720px}
+.gp h3{margin-bottom:.3rem;font-size:clamp(1.9rem,4.4vw,2.6rem);color:var(--halo)}
+.cipher{font:400 clamp(1.7rem,5vw,2.8rem)/1.3 var(--display);letter-spacing:.14em;color:var(--halo);margin:1rem 0 1.4rem;word-break:break-word}
+.dots{display:flex;gap:.5rem;margin:.6rem 0 0}
+.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--halo);display:block}
+.dots i.on{background:var(--halo)}
+.ok{color:var(--halo)} .bad{color:var(--ember)}
+.starbox{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:1rem auto 1.5rem;border:1px solid var(--line);border-radius:50%}
+.starbox .mid{position:absolute;inset:30%;display:grid;place-items:center;text-align:center;font-style:italic;color:var(--mist);line-height:1.3;font-size:1.05rem}
+.sbtn{all:unset;position:absolute;width:64px;height:64px;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.sbtn:focus-visible{outline:2px solid var(--halo)}
+.sbtn svg{width:100%;height:100%;fill:rgba(243,234,241,.18);transition:fill .12s,filter .12s}
+.sbtn.lit svg{fill:var(--halo);filter:drop-shadow(0 0 14px var(--halo)) drop-shadow(0 0 28px rgba(227,207,166,.6))}
+.sbtn.lit.wrong svg{fill:var(--ember);filter:drop-shadow(0 0 16px var(--ember))}
+.sbtn[aria-disabled=true]{cursor:default}
+.scorebar{display:flex;gap:2rem;flex-wrap:wrap;color:var(--mist)}
+.scorebar b{font:400 1.6rem var(--display);color:var(--halo);margin-left:.3rem}
+
+/* bonds */
+.bonds{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:clamp(2rem,6vw,5rem);align-items:center}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem}
+.sign{font:500 1.15rem var(--text);color:var(--mist);background:transparent;border:1px solid var(--line);border-radius:12px;padding:.7rem .5rem;cursor:pointer;transition:all .2s}
+.sign:hover{color:var(--pearl);border-color:rgba(243,234,241,.4)}
+.sign[aria-pressed=true]{color:var(--pearl);border-color:var(--halo);background:rgba(227,207,166,.1);box-shadow:0 0 22px rgba(227,207,166,.15)}
+.gauge{display:grid;grid-template-columns:130px 1fr;gap:1.4rem;align-items:center}
+.gauge svg{width:130px;height:130px;transform:rotate(-90deg)}
+.gauge .trk{fill:none;stroke:var(--line);stroke-width:5}
+.gauge .val{fill:none;stroke:var(--halo);stroke-width:5;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)}
+.gauge .pct{font:400 3rem/1 var(--display);color:var(--halo)}
+.gauge h3{margin:0}
+.bondtext{grid-column:1/-1;margin:1.2rem 0 0}
+@media(max-width:820px){.bonds,.oracle{grid-template-columns:1fr}.gauge{grid-template-columns:100px 1fr}.gauge svg{width:100px;height:100px}}
+
+/* burn */
+.burn{position:relative;max-width:640px}
+.burn textarea{min-height:190px;resize:vertical;border-radius:12px;border:1px solid var(--line);padding:1.1rem;background:rgba(26,13,36,.6);font-style:italic}
+.burn textarea.burning{animation:burn 2.2s ease-in forwards;pointer-events:none}
+@keyframes burn{0%{color:var(--pearl)}25%{color:#ffc09a;text-shadow:0 0 12px var(--ember)}60%{color:var(--ember);text-shadow:0 -6px 22px #ff7a45;opacity:.8}100%{color:transparent;text-shadow:0 -40px 40px transparent;filter:blur(7px);transform:translateY(-16px);opacity:0}}
+#ember{position:absolute;left:0;top:0;width:100%;height:230px;pointer-events:none}
+.burn .row{margin-top:1rem}
+
+footer{padding:3rem 0 4rem;text-align:center;color:var(--mist);font-style:italic;border-top:1px solid var(--line)}
+footer p{margin:.3rem 0}
+
+@media(max-width:560px){
+  .spread{gap:.5rem}
+  .slot figcaption{font-size:1.15rem}
+  .slot figcaption small{display:none}
+  .front .name{font-size:.95rem}
+  nav .navb{padding:.4rem .6rem;font-size:1rem}
+  .brand span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ===== v3 additions ===== */
+#drift{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mist{position:absolute;border-radius:50%;filter:blur(50px);will-change:transform}
+nav{min-width:0}
+.top .in{gap:.6rem}
+.soundbtn{font:500 1rem var(--text);color:var(--mist);background:transparent;border:1px solid var(--line);padding:.35rem .9rem;border-radius:99px;cursor:pointer;white-space:nowrap;flex:none}
+.soundbtn[aria-pressed=true]{color:var(--halo);border-color:rgba(227,207,166,.6)}
+.mini{color:var(--mist);margin:0 0 1rem;font-size:1.1rem}
+
+/* tarot v2 */
+.seg{display:flex;gap:.5rem;margin-bottom:1.4rem}
+.daily{display:flex;gap:1.6rem;align-items:center;margin-bottom:2.4rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.daily .slot{flex:0 0 130px}
+.daily h3{margin-bottom:.3rem}
+.daily p{margin:0;max-width:52ch;color:var(--mist)}
+.daily strong{color:var(--halo);font-weight:500}
+.spread.celtic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem .7rem;max-width:640px;margin:1rem auto 1.5rem}
+.spread.celtic .slot{flex:none;min-width:0;width:100%}
+.spread.celtic .slot.cross{pointer-events:none;transform:rotate(90deg) scale(.74);z-index:2;filter:drop-shadow(0 12px 22px rgba(0,0,0,.65))}
+.xtag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font:400 .85rem/1 var(--display);font-style:normal;color:#12091b;background:var(--halo);padding:.28rem .7rem;border-radius:99px;white-space:nowrap;box-shadow:0 0 14px rgba(227,207,166,.5)}
+@media(max-width:560px){.xtag{font-size:.6rem;padding:.2rem .45rem}}
+.spread.celtic .slot.cross figcaption{display:none}
+.spread.celtic figcaption{font-size:1rem}
+.spread.celtic figcaption small{display:none}
+.spread.celtic .front .name{font-size:.8rem}
+.spread.celtic .front .num{font-size:.75rem;letter-spacing:.1em}
+.spread.celtic .revtag{display:none}
+@media(max-width:560px){.daily{flex-direction:column;align-items:flex-start}.spread.celtic figcaption{font-size:.8rem}.spread.celtic .front .name{font-size:.6rem}.spread.celtic .front .num{display:none}}
+
+/* seer */
+.chat{max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:.9rem;padding:1.1rem;border:1px solid var(--line);border-radius:18px;background:rgba(26,13,36,.55);margin-bottom:1.2rem}
+.msg{max-width:86%;padding:.7rem 1rem;border-radius:16px;line-height:1.5;white-space:pre-wrap}
+.msg.seer{align-self:flex-start;background:rgba(227,207,166,.09);border:1px solid rgba(227,207,166,.3);font-style:italic}
+.msg.you{align-self:flex-end;background:rgba(243,234,241,.08)}
+
+/* moon, dreams, stones */
+.moonrow{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+@media(max-width:760px){.moonrow{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.5rem}.mdl{justify-items:center}.field{justify-content:center}}
+#moonSvg svg{display:block;max-width:100%;height:auto;filter:drop-shadow(0 0 34px rgba(227,207,166,.35))}
+.mdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem 2rem;margin:1.2rem 0}
+.mdl dt{color:var(--mist);font-size:1rem;font-style:italic}
+.mdl dd{margin:0;font:400 1.5rem/1.2 var(--display);color:var(--halo)}
+.field{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
+.field label{display:flex;flex-direction:column;gap:.2rem;color:var(--mist);font-size:1rem;font-style:italic}
+input[type=date]{font:500 1.15rem var(--text);color:var(--pearl);background:rgba(243,234,241,.04);border:0;border-bottom:1px solid rgba(227,207,166,.5);padding:.65rem .8rem;border-radius:8px 8px 0 0;min-width:11rem}
+.chips.tight{margin:1rem 0 0}
+
+/* weave */
+.weave{width:100%;max-width:560px;display:block;margin:1rem 0;border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at 50% 40%,rgba(42,22,57,.7),rgba(11,6,16,.6))}
+.weave .sg{cursor:pointer;outline:none}
+.weave .vis{fill:var(--pearl);stroke:transparent;stroke-width:2;transition:fill .15s}
+.weave .sg.sel .vis{fill:var(--halo);stroke:var(--halo)}
+.weave .sg:focus-visible .vis{stroke:var(--halo);stroke-width:2.5}
+.weave .sg.bad .vis{fill:var(--ember)}
+.weave .sg.pulse .vis{animation:pulse2 .5s ease-in-out 3}
+@keyframes pulse2{50%{r:8;fill:var(--halo)}}
+.weave .wl{stroke:var(--halo);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s ease-out forwards;filter:drop-shadow(0 0 4px rgba(227,207,166,.6))}
+.weave text{font:italic 500 22px var(--text);fill:var(--halo);text-anchor:middle}
+
+/* rituals */
+.ritual-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+@media(max-width:820px){.ritual-grid{grid-template-columns:1fr}}
+.swatches{display:flex;gap:.6rem;margin-bottom:.4rem}
+.swatch{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--line)}
+.swatch[aria-pressed=true]{border-color:var(--halo);box-shadow:0 0 16px rgba(227,207,166,.4)}
+.candle{display:grid;place-items:center;margin:1.2rem 0 .6rem;min-height:230px}
+.candle svg{width:130px;height:auto;overflow:visible}
+.flame{transform-origin:60px 108px;animation:flick 1.7s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.94,1.06) skewX(3deg)}60%{transform:scale(1.04,.96) skewX(-3deg)}}
+.sigilbox{display:grid;place-items:center;min-height:300px;margin:1rem 0;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle,rgba(42,22,57,.6),rgba(11,6,16,.4))}
+.sigilbox svg{width:min(300px,100%);height:auto;display:block}
+.sigilbox em{color:var(--mist);padding:1rem;text-align:center}
+
+/* quiz */
+.quiz{max-width:720px}
+.qprog{display:flex;gap:.4rem;margin-bottom:1.4rem}
+.qprog i{flex:1;height:3px;border-radius:3px;background:var(--line)}
+.qprog i.on{background:var(--halo)}
+.qq{font:400 clamp(1.7rem,4vw,2.4rem)/1.2 var(--display);margin:0 0 1.4rem}
+.qopts{display:grid;gap:.7rem}
+.qopt{text-align:left;font:500 1.2rem/1.4 var(--text);color:var(--pearl);background:rgba(243,234,241,.04);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;cursor:pointer;transition:border-color .2s,background .2s}
+.qopt:hover{border-color:rgba(227,207,166,.6);background:rgba(227,207,166,.08)}
+.qres{display:grid;grid-template-columns:150px 1fr;gap:1.6rem;align-items:center}
+@media(max-width:560px){.qres{grid-template-columns:1fr}}
+.qres svg{width:150px;height:150px}
+.qres h3{font-size:2.6rem;color:var(--halo)}
+.qres p{margin:.3rem 0}
+.qres .gs{color:var(--mist);font-style:italic}
+.bars{margin:1.4rem 0;display:grid;gap:.5rem;max-width:420px}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:.8rem;align-items:center;font-size:1rem;color:var(--mist)}
+.bar span.t{height:6px;border-radius:6px;background:var(--line);display:block;overflow:hidden}
+.bar span.t i{display:block;height:100%;background:var(--halo);border-radius:6px;transition:width 1s cubic-bezier(.3,.7,.2,1);width:0}
+
+/* deep reading */
+.deep{margin-top:4rem;padding-top:2.4rem;border-top:1px solid var(--line)}
+.dpout{margin-top:1.4rem;max-width:700px}
+.dpout h3{font-size:2.2rem;color:var(--halo)}
+.meters{display:grid;gap:.7rem;margin:1.2rem 0}
+.meter{display:grid;grid-template-columns:110px 1fr 48px;gap:.8rem;align-items:center}
+.meter .t{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:block}
+.meter .t i{display:block;height:100%;width:0;background:var(--halo);transition:width 1.1s cubic-bezier(.3,.7,.2,1)}
+.meter.fr .t i{background:var(--ember)}
+.meter b{font:400 1.3rem var(--display);color:var(--halo);text-align:right}
+.dpout p{margin:.5rem 0}
+
+
+/* ===== v4: rooms ===== */
+.room:not([hidden]){animation:roomIn .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes roomIn{from{opacity:0;transform:translateY(16px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.room.leaving{opacity:0;filter:blur(7px);transform:translateY(-8px);transition:opacity .3s,filter .3s,transform .3s}
+.room-head{padding:clamp(2rem,5vw,3.4rem) 0 1.4rem}
+.room-title{font:400 clamp(2.8rem,8vw,5.2rem)/1 var(--display);margin:0 0 .5rem;outline:none}
+.room-head .lede{margin:0}
+.panel{padding:1rem 0 3rem}
+.panel:not([hidden]){animation:panelIn .5s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.room .tabs{margin-bottom:1rem}
+.panel .lede{margin-bottom:2rem}
+nav .navb[aria-current=page]{color:var(--halo);background:rgba(227,207,166,.1)}
+.hero{min-height:calc(100svh - 64px);padding:1rem 0 2rem}
+.stage{width:min(92vw,560px,50svh);margin-bottom:.4rem}
+.hero h1{font-size:clamp(3.6rem,11vw,7.5rem)}
+.hero .tag{margin:.9rem 0 .2rem}
+.hero .dates{margin:0 0 1.4rem}
+.hero .tag,.hero .dates{max-width:calc(100% - 2rem)}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;width:min(1000px,100% - 2rem);margin:0 auto}
+.door{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:.35rem;padding:1.5rem .9rem 1.4rem;border:1px solid rgba(227,207,166,.45);border-radius:110px 110px 14px 14px;text-decoration:none;background:linear-gradient(180deg,rgba(227,207,166,.08),transparent);transition:border-color .25s,background .25s,box-shadow .25s,transform .25s}
+.door svg{width:30px;height:30px;margin-bottom:.6rem;flex:none}
+.door b{font:400 1.45rem/1.1 var(--display);color:var(--halo);min-height:2.2em;display:flex;align-items:center;justify-content:center;max-width:15ch}
+.door span{font-size:1rem;color:var(--mist);font-style:italic;line-height:1.3}
+.door:hover,.door:focus-visible{border-color:var(--halo);background:rgba(227,207,166,.13);box-shadow:0 0 34px rgba(227,207,166,.22);transform:translateY(-4px)}
+@media(max-width:760px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{border-radius:70px 70px 14px 14px;padding:1.2rem .6rem 1rem}.door svg{width:24px;height:24px;margin-bottom:.4rem}.door b{font-size:1.15rem}.door span{font-size:.9rem}.stage{margin-bottom:-.6rem}}
+.panel .omen{margin-top:2.6rem;border:1px solid var(--line);border-radius:18px}
+.omen .wrap{width:auto;padding:0 1.4rem}
+.flame{transform-origin:80px 96px;animation:flick 1.7s ease-in-out infinite}
+.cglow{transform-origin:80px 72px;animation:glowp 2.6s ease-in-out infinite}
+@keyframes glowp{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.smoke{transform-origin:80px 94px;animation:smoke 3.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-36px) scaleX(1.5)}}
+.candle{min-height:300px}
+.candle svg{width:170px}
+.cstar{transform-box:fill-box;transform-origin:center}
+#const.ready .cstar{animation:none;opacity:1}
+#const.ready .cstar.spark{animation:sparkle 1.2s ease-out}
+@keyframes sparkle{0%{transform:scale(1)}30%{transform:scale(2.1);fill:#fff}100%{transform:scale(1)}}
+.flare{stroke:#fff6e0;stroke-width:1.2;stroke-linecap:round;fill:none;opacity:0;transform-box:fill-box;transform-origin:center}
+.flare.spark{animation:flare 1.2s ease-out}
+@keyframes flare{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1;transform:scale(1.3) rotate(20deg)}100%{opacity:0;transform:scale(.8) rotate(45deg)}}
+button.brand{border:0;background:none;padding:0;color:inherit;cursor:pointer}
+button.door{font:inherit;color:inherit;cursor:pointer;width:100%;-webkit-appearance:none;appearance:none}
+@media(max-height:800px){.hero{min-height:0;padding:.4rem 0 1rem}.stage{width:min(92vw,560px,38svh)}.hero h1{font-size:clamp(2.8rem,8vw,5rem)}.hero .tag{font-size:1.2rem;margin:.5rem 0 .2rem}.hero .dates{display:none}.door{padding:1.1rem .7rem .9rem}.door svg{width:24px;height:24px;margin-bottom:.3rem}.door b{font-size:1.25rem}.door span{font-size:.92rem}}
+@media(max-width:560px){.daily .slot{flex:none;width:130px}}
+@media(max-width:640px){
+  nav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 86%,transparent);padding:0 .8rem}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);padding-right:1rem}
+  .soundbtn{font-size:.9rem;padding:.3rem .7rem}
+  .tab{font-size:1.25rem;padding:.5rem .9rem}
+}
+</style>
+</head>
+<body>
+<div id="drift" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="in">
+    <button type="button" class="brand" data-room="home" aria-label="Scorpio, back to top" style="color:var(--halo)">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#e3cfa6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.4 15.6C7.8 14.4 6.2 12.4 6 10M15.6 15.6C18.2 14.4 19.8 12.4 20 10"/><path d="M3.8 9.8C2.4 6.2 3.8 3 6.8 2.4C6.6 4.8 7.2 7.6 8.4 10Z" fill="#e3cfa6"/><path d="M22.2 9.8C23.6 6.2 22.2 3 19.2 2.4C19.4 4.8 18.8 7.6 17.6 10Z" fill="#e3cfa6"/><path d="M8.2 16.8L3.6 17.4M8 19L3.4 21.2M8.4 21.2L5.2 25M17.8 16.8L22.4 17.4M18 19L22.6 21.2M17.6 21.2L20.8 25"/><path d="M9.2 22.6Q13 24.4 16.8 22.6L15.4 28.2Q13 29.4 10.6 28.2Z" fill="#e3cfa6"/><path d="M9.8 24.6H16.2M10.2 26.4H15.8" stroke="#0b0610" stroke-width=".9"/><ellipse cx="13" cy="18.2" rx="3.9" ry="4.5" fill="#e3cfa6"/><path d="M13 28.8C13 32 28.4 32 28.4 22.6C28.4 17.6 27 14.6 24.6 13" stroke-width="2"/><path d="M25.6 11.2L21.6 14.4L25.4 15Z" fill="#e3cfa6" stroke-width=".8"/><circle cx="13" cy="17.6" r="1.4" fill="#e0607a" stroke="none"/></svg>
+      <span>Scorpio</span>
+    </button>
+    <nav aria-label="Sections">
+      <button type="button" class="navb" data-room="home">Home</button><button type="button" class="navb" data-room="oracles">Oracles</button><button type="button" class="navb" data-room="understanding">Understanding</button><button type="button" class="navb" data-room="games">Games</button><button type="button" class="navb" data-room="rituals">Rituals</button>
+    </nav>
+    <button class="soundbtn" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle ambient sound">Sound off</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="room" id="room-home">
+  <section class="hero" id="hero">
+    <div class="stage">
+      <svg viewBox="230 80 540 500" role="img" aria-label="The Scorpius constellation, with Antares and Shaula labeled">
+        <defs>
+          <radialGradient id="antg"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".35" stop-color="#e0607a" stop-opacity=".85"/><stop offset="1" stop-color="#7a1738" stop-opacity="0"/></radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g id="par"><g id="const" transform="translate(-20 12)"></g></g>
+      </svg>
+    </div>
+    <h1>Scorpio</h1>
+    <p class="tag">Feel everything. Reveal nothing. Rise anyway.</p>
+    <p class="dates">October 23 to November 21. A water sign, ruled by Pluto and once by Mars.</p>
+    <div class="doors">
+      <button type="button" class="door" data-go="oracles"><svg viewBox="0 0 32 32" fill="none" stroke="#e3cfa6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16C8 8 24 8 29 16C24 24 8 24 3 16Z"/><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r="1" fill="#e3cfa6"/></svg><b>Oracles</b><span>Tarot, the black pearl, the seer</span></button>
+      <button type="button" class="door" data-go="understanding"><svg viewBox="0 0 32 32" fill="none" stroke="#e3cfa6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5A11 11 0 1 0 27 21A9 9 0 0 1 20 5Z"/><circle cx="26" cy="8" r="1.3" fill="#e3cfa6"/></svg><b>Understanding the Scorpions</b><span>Shadow, bonds, moon, whispers</span></button>
+      <button type="button" class="door" data-go="games"><svg viewBox="0 0 32 32" fill="none" stroke="#e3cfa6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3L19 13L29 16L19 19L16 29L13 19L3 16L13 13Z"/></svg><b>Games</b><span>Ciphers, stars, riddles</span></button>
+      <button type="button" class="door" data-go="rituals"><svg viewBox="0 0 32 32" fill="none" stroke="#e3cfa6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3C21 10 24 14 24 19A8 8 0 0 1 8 19C8 14 12 11 16 3Z"/><path d="M16 15C18 18 19 20 16 24C13 20 14 18 16 15Z"/></svg><b>Rituals</b><span>Candle, sigil, burn</span></button>
+    </div>
+  </section>
+  </section>
+  <section class="room" id="room-oracles" hidden>
+    <div class="wrap">
+      <header class="room-head"><h2 class="room-title" tabindex="-1">Oracles</h2><p class="lede">Three ways to ask the dark a question.</p></header>
+      <div class="tabs" role="tablist" aria-label="Oracles"><button class="tab" role="tab" id="t-tarot" aria-controls="tarot" aria-selected="true" type="button">Tarot</button><button class="tab" role="tab" id="t-oracle" aria-controls="oracle" aria-selected="false" tabindex="-1" type="button">Black pearl</button><button class="tab" role="tab" id="t-seer" aria-controls="seer" aria-selected="false" tabindex="-1" type="button">The seer</button></div>
+    </div>
+    <div class="panel" id="tarot" role="tabpanel" aria-labelledby="t-tarot">
+    <div class="wrap">
+      <h2>Tarot</h2>
+      <p class="lede">Hold a question in your mind. The cards will answer in the order you’ve lived it.</p>
+      <div class="daily">
+        <div class="slot"><button class="tcard" id="dailyBtn" type="button" aria-label="Card of the day, face down. Press to turn it over."></button></div>
+        <div><h3>Card of the day</h3><p id="dailyText">One card waits for every Scorpio today. Turn it over.</p></div>
+      </div>
+      <div class="seg" id="modeSeg" role="group" aria-label="Choose a spread">
+        <button class="chip" type="button" data-m="three" aria-pressed="true">Three cards</button>
+        <button class="chip" type="button" data-m="celtic" aria-pressed="false">Celtic cross</button>
+      </div>
+      <div class="tcontrols">
+        <div class="qwrap"><input type="text" id="tq" maxlength="120" placeholder="Your question, if you have one" aria-label="Your question"></div>
+        <button class="btn" id="shuffle" type="button">Shuffle and draw</button>
+        <button class="btn ghost" id="revealAll" type="button" hidden>Turn all three</button>
+      </div>
+      <div class="spread three" id="spread"></div>
+      <p class="note" id="tstatus" aria-live="polite" style="text-align:center">The deck is waiting.</p>
+      <div class="reading" id="reading" hidden></div>
+    </div>
+  </div>
+<div class="panel" id="oracle" role="tabpanel" aria-labelledby="t-oracle" hidden>
+    <div class="wrap oracle">
+      <div class="orbwrap">
+        <button class="orb" id="orb" type="button" aria-label="Shake the black pearl to ask your question">
+          <span class="win idle" id="win" aria-live="polite">8</span>
+        </button>
+      </div>
+      <div>
+        <h2>The black pearl</h2>
+        <p class="lede">A yes, a no, or a warning. Ask something you actually want to know.</p>
+        <label class="sr" for="oq" style="position:absolute;left:-9999px">Your question for the oracle</label>
+        <input type="text" id="oq" maxlength="140" placeholder="Will I…?" autocomplete="off">
+        <div class="row" style="margin-top:1.2rem">
+          <button class="btn" id="ask" type="button">Shake the pearl</button>
+        </div>
+        <p class="note" id="omsg"></p>
+      </div>
+    </div>
+  </div>
+<div class="panel" id="seer" role="tabpanel" aria-labelledby="t-seer" hidden>
+    <div class="wrap">
+      <h2>Speak to the seer</h2>
+      <p class="lede">Ask about love, loss, or what comes next. She answers in half-truths and moonlight, for entertainment only.</p>
+      <div class="chat" id="chat" role="log" aria-live="polite"></div>
+      <div class="row">
+        <input type="text" id="seerIn" maxlength="240" placeholder="Ask the seer…" aria-label="Your question for the seer" autocomplete="off" style="flex:1 1 280px;width:auto">
+        <button class="btn" id="seerSend" type="button">Ask</button>
+        <button class="btn ghost" id="seerHear" type="button" hidden>Hear her</button>
+      </div>
+      <p class="note" id="seerNote"></p>
+    </div>
+  </div>
+  </section>
+  <section class="room" id="room-understanding" hidden>
+    <div class="wrap">
+      <header class="room-head"><h2 class="room-title" tabindex="-1">Understanding the Scorpions</h2><p class="lede">Their shadow, their bonds, their moon, and the words they keep close.</p></header>
+      <div class="tabs" role="tablist" aria-label="Understanding the Scorpions"><button class="tab" role="tab" id="t-shadow" aria-controls="shadow" aria-selected="true" type="button">Shadow quiz</button><button class="tab" role="tab" id="t-bonds" aria-controls="bonds" aria-selected="false" tabindex="-1" type="button">Bonds</button><button class="tab" role="tab" id="t-moon" aria-controls="moon" aria-selected="false" tabindex="-1" type="button">Moon tonight</button><button class="tab" role="tab" id="t-whispers" aria-controls="whispers" aria-selected="false" tabindex="-1" type="button">Whispers</button></div>
+    </div>
+    <div class="panel" id="shadow" role="tabpanel" aria-labelledby="t-shadow">
+    <div class="wrap">
+      <h2>Which shadow walks with you?</h2>
+      <p class="lede">Eight questions. Answer fast, and don’t pick the version of you that you rehearse.</p>
+      <div class="quiz" id="qzBox" aria-live="polite"></div>
+    </div>
+  </div>
+<div class="panel" id="bonds" role="tabpanel" aria-labelledby="t-bonds" hidden>
+    <div class="wrap">
+      <h2>Bonds</h2>
+      <p class="lede">Choose a sign and see how it meets the scorpion.</p>
+      <div class="bonds">
+        <div class="signs" id="signs" role="group" aria-label="Choose a zodiac sign"></div>
+        <div class="gauge" id="gauge" aria-live="polite">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" id="gval" cx="60" cy="60" r="52"/></svg>
+          <div><div class="pct" id="gpct">&nbsp;</div><h3 id="gtitle">Waiting for a sign</h3></div>
+        </div>
+      </div>
+      <p class="bondtext" id="bondtext" style="max-width:62ch;color:var(--mist);font-style:italic">Your match will appear here.</p>
+      <div class="deep">
+        <h3>A deeper reading</h3>
+        <p class="mini">Enter two birth dates for a longer chart of love, friendship, and friction. Nothing is stored.</p>
+        <div class="field">
+          <label>Your birth date<input type="date" id="dpA"></label>
+          <label>Their birth date<input type="date" id="dpB"></label>
+          <button class="btn" id="dpGo" type="button">Read us</button>
+        </div>
+        <p class="note" id="dpMsg" aria-live="polite"></p>
+        <div class="dpout" id="dpOut" hidden></div>
+      </div>
+
+    </div>
+  </div>
+<div class="panel" id="moon" role="tabpanel" aria-labelledby="t-moon" hidden>
+    <div class="wrap">
+      <h2>The moon tonight</h2>
+      <p class="lede">Watery signs feel the pull first. Pick any date, including your birthday, to see the sky you were born under.</p>
+      <div class="moonrow">
+        <div id="moonSvg"></div>
+        <div>
+          <h3 id="mPhase" style="font-size:2.4rem"></h3>
+          <p id="mLine" style="font-style:italic;max-width:42ch"></p>
+          <dl class="mdl">
+            <div><dt>Lit</dt><dd id="mIll"></dd></div>
+            <div><dt>Age</dt><dd id="mAge"></dd></div>
+            <div><dt>Next full moon</dt><dd id="mFull"></dd></div>
+            <div><dt>Next new moon</dt><dd id="mNew"></dd></div>
+          </dl>
+          <div class="field">
+            <label>Date<input type="date" id="mDate"></label>
+            <button class="btn ghost" id="mToday" type="button">Today</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="wrap"><div class="omen">
+    <div class="wrap">
+      <h3 id="omenDate">Tonight’s omen</h3>
+      <dl>
+        <div><dt>Lucky number</dt><dd id="oNum"></dd></div>
+        <div><dt>Colour of the night</dt><dd id="oCol"></dd></div>
+        <div><dt>Moon mood</dt><dd id="oMood"></dd></div>
+      </dl>
+      <p id="oLine"></p>
+    </div>
+  </div></div></div>
+<div class="panel" id="whispers" role="tabpanel" aria-labelledby="t-whispers" hidden>
+    <div class="wrap">
+      <h2>Whispers</h2>
+      <p class="lede">Lines for the ones who feel too much and say too little.</p>
+      <div class="chips" role="group" aria-label="Choose a theme" id="chips"></div>
+      <blockquote class="quote" id="quote" aria-live="polite"></blockquote>
+      <div class="row">
+        <button class="btn" id="qnext" type="button">Another whisper</button>
+        <button class="btn ghost" id="qcopy" type="button">Copy</button>
+        <button class="btn ghost" id="qkeep" type="button">Keep this one</button>
+      </div>
+      <p class="note" id="qmsg" aria-live="polite"></p>
+      <div class="kept" id="kept" hidden><h3>Kept in the dark</h3><ul id="keptList"></ul></div>
+    </div>
+  </div>
+  </section>
+  <section class="room" id="room-games" hidden>
+    <div class="wrap"><header class="room-head"><h2 class="room-title" tabindex="-1">Games</h2><p class="lede">Four small mysteries. None of them are easy, and all of them can be solved.</p></header></div>
+
+    <div class="wrap">
+
+      <div class="tabs" role="tablist" aria-label="Games">
+        <button class="tab" role="tab" id="t-cipher" aria-controls="p-cipher" aria-selected="true" type="button">Cipher seals</button>
+        <button class="tab" role="tab" id="t-stars" aria-controls="p-stars" aria-selected="false" tabindex="-1" type="button">Star memory</button>
+        <button class="tab" role="tab" id="t-riddle" aria-controls="p-riddle" aria-selected="false" tabindex="-1" type="button">Riddles of the veil</button>
+        <button class="tab" role="tab" id="t-weave" aria-controls="p-weave" aria-selected="false" tabindex="-1" type="button">Star weaver</button>
+      </div>
+
+      <div class="gp" role="tabpanel" id="p-cipher" aria-labelledby="t-cipher">
+        <h3>Break the seal</h3>
+        <p style="color:var(--mist);margin:0">Each message is hidden by shifting every letter forward in the alphabet. Type the original words.</p>
+        <p class="cipher" id="ctext" aria-label="Encoded message"></p>
+        <div class="row">
+          <input type="text" id="cin" placeholder="The hidden message" aria-label="Your decoded answer" autocomplete="off" style="flex:1 1 260px;width:auto">
+          <button class="btn" id="cgo" type="button">Unseal</button>
+          <button class="btn ghost" id="chint" type="button">Hint</button>
+        </div>
+        <p class="note" id="cmsg" aria-live="polite"></p>
+        <div class="dots" id="cdots" aria-label="Seals broken"></div>
+      </div>
+
+      <div class="gp" role="tabpanel" id="p-stars" aria-labelledby="t-stars" hidden>
+        <h3>Remember the sky</h3>
+        <p style="color:var(--mist);margin:0">Watch the stars light up, then repeat the order. Each round adds one more.</p>
+        <div class="starbox" id="starbox"><div class="mid" id="smid">Press begin</div></div>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="sgo" type="button">Begin</button>
+          <button class="btn ghost" id="ssound" type="button" aria-pressed="false">Sound off</button>
+        </div>
+        <div class="scorebar" style="justify-content:center;margin-top:1.2rem"><span>Round<b id="sround">0</b></span><span>Best<b id="sbest">0</b></span></div>
+      </div>
+
+      <div class="gp" role="tabpanel" id="p-riddle" aria-labelledby="t-riddle" hidden>
+        <h3>Answer the veil</h3>
+        <p class="cipher" id="rtext" style="font-size:clamp(1.4rem,3.6vw,2rem);letter-spacing:.02em;line-height:1.4"></p>
+        <div class="row">
+          <input type="text" id="rin" placeholder="One answer, in your own words" aria-label="Your answer" autocomplete="off" style="flex:1 1 260px;width:auto">
+          <button class="btn" id="rgo" type="button">Answer</button>
+          <button class="btn ghost" id="rhint" type="button">Hint</button>
+          <button class="btn ghost" id="rreveal" type="button">Show answer</button>
+        </div>
+        <p class="note" id="rmsg" aria-live="polite"></p>
+        <p style="color:var(--mist);margin:.4rem 0 0">Solved: <span id="rsolved">0</span> of <span id="rtotal">0</span></p>
+      </div>
+      <div class="gp" role="tabpanel" id="p-weave" aria-labelledby="t-weave" hidden>
+        <h3>Weave the stars</h3>
+        <p style="color:var(--mist);margin:0">Click one star, then another, to draw a line between them. Only the true constellation will hold, and decoy stars lie.</p>
+        <svg id="weaveSvg" class="weave" viewBox="0 0 400 300" role="group" aria-label="Star field"></svg>
+        <div class="row"><button class="btn" id="wNext" type="button">New sky</button><button class="btn ghost" id="wHint" type="button">Hint</button></div>
+        <p class="note" id="wMsg" aria-live="polite"></p>
+      </div>
+    </div>
+
+  </section>
+  <section class="room" id="room-rituals" hidden>
+    <div class="wrap">
+      <header class="room-head"><h2 class="room-title" tabindex="-1">Rituals</h2><p class="lede">Light a candle, draw a sigil, burn what you can’t say.</p></header>
+      <div class="tabs" role="tablist" aria-label="Rituals"><button class="tab" role="tab" id="t-rituals" aria-controls="rituals" aria-selected="true" type="button">Candle and sigil</button><button class="tab" role="tab" id="t-burn" aria-controls="burn" aria-selected="false" tabindex="-1" type="button">Burn a secret</button></div>
+    </div>
+    <div class="panel" id="rituals" role="tabpanel" aria-labelledby="t-rituals">
+    <div class="wrap">
+      <div class="ritual-grid">
+        <div>
+          <h3>Candle</h3>
+          <p class="mini">Pick a colour and an intention, then light it.</p>
+          <div class="swatches" id="cdColors" role="group" aria-label="Candle colour"></div>
+          <div class="chips tight" id="cdInt" role="group" aria-label="Intention"></div>
+          <div class="candle" id="cdStage"></div>
+          <div class="row"><button class="btn" id="cdBtn" type="button">Light the candle</button></div>
+          <p class="note" id="cdMsg" aria-live="polite"></p>
+        </div>
+        <div>
+          <h3>Sigil</h3>
+          <p class="mini">Write an intention. Its consonants become a symbol only you can read.</p>
+          <div class="row"><input type="text" id="sgIn" maxlength="60" placeholder="I walk unafraid" aria-label="Your intention" autocomplete="off" style="flex:1 1 200px;width:auto"><button class="btn" id="sgGo" type="button">Draw</button></div>
+          <div class="sigilbox" id="sgOut"></div>
+          <div class="row"><button class="btn ghost" id="sgDl" type="button" hidden>Save as image</button></div>
+          <p class="note" id="sgMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="panel" id="burn" role="tabpanel" aria-labelledby="t-burn" hidden>
+    <div class="wrap">
+      <h2>Burn a secret</h2>
+      <p class="lede">Write the thing you’ll never say. Then watch it turn to ash. Nothing you type here is saved or sent anywhere.</p>
+      <div class="burn" id="burnbox">
+        <label for="secret" style="position:absolute;left:-9999px">Your secret</label>
+        <textarea id="secret" maxlength="400" placeholder="Write it here…"></textarea>
+        <canvas id="ember" aria-hidden="true"></canvas>
+        <div class="row"><button class="btn" id="burnBtn" type="button">Burn it</button></div>
+        <p class="note" id="bmsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made under a waning moon.</p>
+    <p>For wonder and play. The stars make no promises.</p>
+  </div>
+</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rng=seed=>{let s=(seed*9301+49297)%233280;return()=>{s=(s*9301+49297)%233280;return s/233280}};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* ---------- rooms: the page itself changes (buttons, no link navigation) ---------- */
+(function(){
+  const ROOMS=['home','oracles','understanding','games','rituals'],TITLES={home:'Scorpio',oracles:'Oracles',understanding:'Understanding the Scorpions',games:'Games',rituals:'Rituals'};
+  const navBtns=document.querySelectorAll('[data-room]');let cur=null,first=true,target=null;
+  const reveal=name=>document.querySelectorAll('.room').forEach(r=>{r.hidden=r.id!=='room-'+name;r.classList.remove('leaving')});
+  function show(name){
+    if(ROOMS.indexOf(name)<0)name='home';
+    if(name===target)return;
+    target=name;
+    const prev=cur?document.getElementById('room-'+cur):null;
+    const swap=()=>{
+      if(target!==name)return;
+      reveal(name);cur=name;
+      try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(_){try{window.scrollTo(0,0)}catch(__){}}
+      navBtns.forEach(a=>{if(a.dataset.room===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+      try{const act=document.querySelector('nav .navb[aria-current]');if(act){const nv=act.parentElement;nv.scrollTo({left:act.offsetLeft-(nv.clientWidth-act.clientWidth)/2,behavior:'smooth'})}}catch(_){}
+      document.title=(name==='home'?'Scorpio: the veil, the star, the sting':TITLES[name]+' | Scorpio');
+      const h=document.querySelector('#room-'+name+' .room-title');if(h&&!first){try{h.focus({preventScroll:true})}catch(_){}}
+      first=false;
+    };
+    try{if(prev&&!reduce){prev.classList.add('leaving');setTimeout(swap,300)}else swap()}catch(e){swap()}
+  }
+  function go(n){show(n);try{history.replaceState(null,'','#'+n)}catch(_){}}
+  document.querySelectorAll('[data-room],[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.room||el.dataset.go)));
+  addEventListener('hashchange',()=>{try{show(location.hash.slice(1))}catch(_){}});
+  let start='home';try{start=location.hash.slice(1)}catch(_){}
+  show(start);
+})();
+
+/* ---------- sound ---------- */
+const Sound=(()=>{
+  let ctx=null,master=null,on=false;
+  function init(){
+    if(ctx)return;
+    const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+    master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    [[55,.5,'sine'],[82.41,.4,'sine'],[130.81,.2,'triangle'],[196,.12,'triangle']].forEach(([f,g,t],i)=>{
+      const o=ctx.createOscillator(),gn=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+      o.type=t;o.frequency.value=f;o.detune.value=(i-1.5)*5;gn.gain.value=g*.22;
+      l.frequency.value=.04+i*.027;lg.gain.value=g*.1;l.connect(lg);lg.connect(gn.gain);
+      o.connect(gn);gn.connect(master);o.start();l.start();
+    });
+  }
+  function paint(){const b=$('#soundBtn');if(b){b.textContent=on?'Sound on':'Sound off';b.setAttribute('aria-pressed',on)}}
+  return{
+    get on(){return on},
+    set(v){try{init();on=v;if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(on?.55:0,t,.6)}catch(e){on=false}paint()},
+    toggle(){this.set(!on)},
+    chime(f=523.25,v=.1){
+      if(!on||!ctx)return;
+      try{const t=ctx.currentTime;[[1,1],[2.01,.35],[3.02,.15]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.9)})}catch(e){}
+    },
+    pick(){this.chime(pick([392,440,523.25,587.33,659.25,783.99]))}
+  };
+})();
+$('#soundBtn').addEventListener('click',()=>Sound.toggle());
+
+/* ---------- background mist (scroll parallax) ---------- */
+(function(){
+  if(reduce)return;
+  const box=$('#drift');
+  const mists=[['rgba(122,23,56,.3)',640,'6%','8%',.05],['rgba(227,207,166,.13)',540,'68%','45%',.09],['rgba(60,30,90,.6)',720,'18%','78%',.03]].map(m=>{const e=document.createElement('div');e.className='mist';e.style.cssText=`width:${m[1]}px;height:${m[1]}px;left:${m[2]};top:${m[3]};background:radial-gradient(circle,${m[0]},transparent 70%)`;box.appendChild(e);return{e,sp:m[4]}});
+  let queued=false;
+  const update=()=>{queued=false;const sy=scrollY;mists.forEach(m=>m.e.style.transform=`translateY(${(-sy*m.sp).toFixed(1)}px)`)};
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});
+  update();
+})();
+
+/* ---------- starfield ---------- */
+(function(){
+  const c=$('#sky'),x=c.getContext('2d');let w,h,stars=[],shoot=null;
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;stars=Array.from({length:Math.round(w*h/9000)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.2,p:Math.random()*6.28,s:.4+Math.random()*1.2,d:Math.random()*.12}));if(reduce)frame(0)}
+  function frame(t){
+    x.clearRect(0,0,w,h);x.fillStyle='#f3eaf1';
+    for(const s of stars){x.globalAlpha=reduce?.55:Math.max(.1,.35+.45*Math.sin(t/1000*s.s+s.p));x.beginPath();x.arc(s.x,(((s.y-scrollY*s.d)%h)+h)%h,s.r,0,6.283);x.fill()}
+    if(!reduce){
+      if(!shoot&&Math.random()<.0025)shoot={x:Math.random()*w*.8,y:Math.random()*h*.4,l:1};
+      if(shoot){const g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-90,shoot.y-45);g.addColorStop(0,'rgba(243,234,241,'+shoot.l+')');g.addColorStop(1,'rgba(243,234,241,0)');x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-90,shoot.y-45);x.stroke();shoot.x+=9;shoot.y+=4.5;shoot.l-=.018;if(shoot.l<=0)shoot=null}
+      requestAnimationFrame(frame)
+    }
+  }
+  addEventListener('resize',size);size();if(!reduce)requestAnimationFrame(frame);
+})();
+
+/* ---------- hero: wings + constellation ---------- */
+(function(){
+  const P=[[720,110],[690,165],[640,200],[610,260],[570,300],[555,360],[530,430],[490,490],[430,525],[370,520],[330,480],[310,430],[320,380],[360,350],[385,372],[685,255],[735,205]];
+  const E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[2,15],[1,16]];
+  let h='';
+  E.forEach((e,i)=>{const a=P[e[0]],b=P[e[1]];h+=`<path class="cline" pathLength="1" style="--d:${(i*.1).toFixed(2)}s" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}"/>`});
+  P.forEach((p,i)=>{
+    const d=(1+i*.1).toFixed(2)+'s';
+    if(i===4)h+=`<circle cx="${p[0]}" cy="${p[1]}" r="30" fill="url(#antg)" class="antares" style="--d:${d}"/><circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#ffd0d8" class="cstar" filter="url(#glow)" style="--d:${d}"/>`;
+    else h+=`<circle class="cstar" cx="${p[0]}" cy="${p[1]}" r="${i===13||i===10?4.6:3.2}" filter="url(#glow)" style="--d:${d}"/>`;
+  });
+  h+=`<text class="clabel" x="${P[4][0]+20}" y="${P[4][1]+6}">Antares</text><text class="clabel" x="${P[13][0]-6}" y="${P[13][1]-16}">Shaula</text>`;
+  $('#const').innerHTML=h;
+  (function(){
+    const NS='http://www.w3.org/2000/svg',stars=$$('#const circle.cstar');
+    stars.forEach(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),fl=document.createElementNS(NS,'path');fl.setAttribute('d',`M${x-12} ${y}L${x+12} ${y}M${x} ${y-12}L${x} ${y+12}`);fl.setAttribute('class','flare');c.after(fl);c._fl=fl});
+    const root=$('#const');setTimeout(()=>root.classList.add('ready'),reduce?0:3400);
+    if(!reduce)setInterval(()=>{
+      const home=$('#room-home');if(document.hidden||!root.classList.contains('ready')||(home&&home.hidden))return;
+      const n=Math.random()<.4?2:1;
+      for(let k=0;k<n;k++){const c=stars[Math.floor(Math.random()*stars.length)];c.classList.remove('spark');c._fl.classList.remove('spark');void c.getBoundingClientRect();c.classList.add('spark');c._fl.classList.add('spark')}
+    },900);
+  })();
+  if(!reduce){
+    const hero=$('#hero');
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*14);hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*10)});
+  }
+})();
+
+/* ---------- quotes data (used by omen + whispers) ---------- */
+const Q={
+  Desire:["I don’t chase. I wait until the moon makes the choice obvious.","Love me quietly, and I will give you the whole ocean.","Intensity isn’t too much. It’s just rarely matched.","Be soft with me. I have already survived the other way.","I feel everything. That isn’t weakness, it’s weather.","Some hearts open like doors. Mine opens like a tide."],
+  Power:["Calm is its own kind of weapon.","I am not hard to read. I am hard to read aloud.","Power is knowing the whole truth and choosing your timing.","I don’t raise my voice. I raise the standard.","What I let go of, I let go of completely.","You can’t frighten someone who has already met their own darkness."],
+  Shadow:["Every secret I keep is a small star in my sky.","The dark isn’t where I hide. It’s where I see best.","I wear mystery like a veil, not a lock.","Not everything hidden is dangerous. Some things are simply sacred.","My shadow and I have an understanding: she walks first.","Moonlight tells the truth gently. Sunlight tells it loudly."],
+  Rebirth:["I’ve burned down better versions of myself to become this one.","Rise as if you were never taught how to fall.","Ash is just a beginning that needs time.","Healing, for me, is a slow molting. I’m allowed to be tender in between.","Endings are only doorways dressed in black.","I came back brighter, and I did not apologise for the fire."]
+};
+const ALLQ=Object.entries(Q).flatMap(([k,a])=>a.map(t=>({t,k})));
+
+/* ---------- daily omen ---------- */
+(function(){
+  const d=new Date(), r=rng(d.getFullYear()*372+d.getMonth()*31+d.getDate());
+  const cols=["Oxblood","Moonstone","Midnight plum","Smoked rose","Antares red","Pearl grey","Black cherry","Champagne"];
+  const moods=["Brooding","Magnetic","Tender and guarded","Restless","Still and watchful","Defiant"];
+  $('#omenDate').textContent="Tonight’s omen, "+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('#oNum').textContent=Math.floor(r()*99)+1;
+  $('#oCol').textContent=cols[Math.floor(r()*cols.length)];
+  $('#oMood').textContent=moods[Math.floor(r()*moods.length)];
+  $('#oLine').textContent="“"+ALLQ[Math.floor(r()*ALLQ.length)].t+"”";
+})();
+
+/* ---------- tarot ---------- */
+const A=(d,c='a')=>`<path class="${c}" d="${d}"/>`;
+const O=(x,y,r,c='a')=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const S=(x,y,s=4,c='f')=>`<path class="${c}" d="M${x} ${y-s}L${x+s*.28} ${y-s*.28}L${x+s} ${y}L${x+s*.28} ${y+s*.28}L${x} ${y+s}L${x-s*.28} ${y+s*.28}L${x-s} ${y}L${x-s*.28} ${y-s*.28}Z"/>`;
+const RAY=(x,y,r1,r2,n,half)=>{let d='';for(let i=0;i<n;i++){const a=half?Math.PI+Math.PI*i/(n-1):i/n*Math.PI*2;d+=`M${(x+r1*Math.cos(a)).toFixed(1)} ${(y+r1*Math.sin(a)).toFixed(1)}L${(x+r2*Math.cos(a)).toFixed(1)} ${(y+r2*Math.sin(a)).toFixed(1)}`}return A(d)};
+const MOON=(x,y,r,c='f')=>A(`M${x+r*.3} ${y-r}A${r} ${r} 0 1 0 ${x+r*.3} ${y+r}A${r*1.3} ${r*1.3} 0 0 1 ${x+r*.3} ${y-r}Z`,c);
+const ROBE=(x,y,w,h,c='ad')=>A(`M${x-w*.22} ${y}L${x-w/2} ${y+h}L${x+w/2} ${y+h}L${x+w*.22} ${y}Z`,c);
+const HEAD=(x,y,r=5)=>O(x,y,r,'ad');
+const PENTA=(x,y,r,rot)=>{let d='';for(let i=0;i<5;i++){const a=rot+((i*2)%5)/5*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+(x+r*Math.cos(a)).toFixed(1)+' '+(y+r*Math.sin(a)).toFixed(1)}return d+'Z'};
+const ILL=[
+/* 0 Fool */()=>O(90,30,9,'f')+RAY(90,30,12,18,12)+A('M0 114H64L72 140H0Z','ad')+A('M74 124L92 98L110 124M100 112L112 100L124 124')+HEAD(56,66)+A('M56 72L55 94M56 78L46 88M56 78L68 70M55 94L50 112M55 94L66 106M68 70L80 56')+O(82,53,4,'ad')+O(44,86,2.4,'fp')+A('M44 88V94'),
+/* 1 Magician */()=>A('M44 26C44 18 56 18 60 26C64 34 76 34 76 26C76 18 64 18 60 26C56 34 44 34 44 26Z')+HEAD(60,46,6)+ROBE(60,53,30,54)+A('M54 62L40 42M40 42L35 33M66 64L78 82')+S(34,30,4)+A('M26 108H94M32 108V130M88 108V130')+O(40,102,3.4,'f')+A('M52 98V107')+A('M62 98H70L68 106H64Z','ad')+O(82,102,4.2,'ad')+S(82,102,2.4),
+/* 2 High Priestess */()=>A('M16 16H32V134H16Z','ad')+A('M88 16H104V134H88Z','ad')+MOON(60,32,9)+HEAD(60,48,6)+ROBE(60,54,38,72)+A('M50 54Q60 62 70 54')+MOON(60,118,8,'fp')+O(52,88,2.2,'fr')+O(60,92,2.2,'fr')+O(68,88,2.2,'fr'),
+/* 3 Empress */()=>S(48,34,3)+S(60,28,4)+S(72,34,3)+HEAD(60,46,6)+ROBE(60,53,44,70)+A('M60 84C52 76 48 90 60 98C72 90 68 76 60 84Z','fr')+A('M20 132V92M20 102L14 96M20 102L26 96M20 110L14 104M20 110L26 104M100 132V92M100 102L94 96M100 102L106 96M100 110L94 104M100 110L106 104')+A('M48 58L36 72')+O(35,74,3,'fp'),
+/* 4 Emperor */()=>A('M28 126V44Q60 20 92 44V126','ad')+A('M28 44Q14 36 18 52Q26 50 28 58M92 44Q106 36 102 52Q94 50 92 58')+HEAD(60,56,6)+A('M53 50L56 42L60 48L64 42L67 50','f')+ROBE(60,63,36,60)+A('M82 72V122M77 74H87')+O(82,66,4)+O(42,92,5,'ad')+A('M42 87V97M37 92H47'),
+/* 5 Hierophant */()=>HEAD(60,50,6)+A('M52 46L60 28L68 46Z','ad')+ROBE(60,57,36,56)+A('M84 26V122M78 34H90M80 42H88M82 50H86M66 72L76 62')+A('M34 118L54 134M54 118L34 134')+O(34,118,3.2)+O(54,118,3.2)+S(30,40,3)+S(90,70,2.5),
+/* 6 Lovers */()=>O(60,22,8,'f')+RAY(60,22,10,16,12)+A('M60 44Q36 36 24 56Q40 54 52 60M60 44Q84 36 96 56Q80 54 68 60','ad')+ROBE(60,42,14,24)+HEAD(60,38,4)+HEAD(32,88)+HEAD(88,88)+ROBE(32,94,22,36)+ROBE(88,94,22,36)+A('M60 100C52 92 48 106 60 114C72 106 68 92 60 100Z','fr')+A('M44 100L52 104M76 100L68 104'),
+/* 7 Chariot */()=>A('M30 38H90')+S(40,33,3)+S(60,28,3.5)+S(80,33,3)+A('M32 38V78M88 38V78')+HEAD(60,56)+ROBE(60,62,26,30)+A('M28 90H92V112H28Z','ad')+O(42,120,8)+O(78,120,8)+RAY(42,120,2,8,8)+RAY(78,120,2,8,8)+A('M6 130Q6 108 24 110L24 130Z','fp')+A('M114 130Q114 108 96 110L96 130Z','ad'),
+/* 8 Strength */()=>A('M44 24C44 16 56 16 60 24C64 32 76 32 76 24C76 16 64 16 60 24C56 32 44 32 44 24Z')+HEAD(42,52)+O(42,46,2,'f')+ROBE(42,58,28,62)+A('M48 76L66 94')+A('M56 124Q60 94 88 96Q108 98 108 124Z','ad')+RAY(80,102,10,17,14)+O(80,102,10,'ad')+O(77,100,1.3,'f')+O(84,100,1.3,'f')+A('M77 106Q80 109 83 106'),
+/* 9 Hermit */()=>S(24,30,3)+S(96,24,2.5)+S(86,50,2)+A('M8 132L60 76L112 132Z','ad')+HEAD(60,58)+ROBE(60,64,22,24)+A('M74 50V96M54 68L46 70')+A('M40 64H52V78H40Z','ad')+S(46,71,4)+RAY(46,71,8,14,10),
+/* 10 Wheel */()=>O(60,70,34)+O(60,70,25)+O(60,70,6,'ad')+RAY(60,70,6,34,8)+RAY(60,70,34,40,24)+S(60,22,5)+S(60,118,5)+S(14,70,5)+S(106,70,5),
+/* 11 Justice */()=>HEAD(60,40,6)+A('M54 36L57 28L60 34L63 28L66 36','f')+ROBE(60,47,38,78)+A('M84 126V30M78 38H90')+A('M84 22L80 30H88Z','f')+A('M30 60V88M20 66H42')+A('M20 66L16 80H24Z M42 66L38 80H46Z','ad')+A('M60 60V76'),
+/* 12 Hanged Man */()=>A('M22 18H98M60 18V50')+A('M52 52H68L60 96Z','ad')+A('M56 68L46 80M64 68L74 80M60 52L68 64L58 72')+HEAD(60,104,6)+O(60,104,11)+RAY(60,104,13,18,12),
+/* 13 Death: the scorpion at sunrise */()=>S(24,30,3)+S(98,40,2.5)+S(80,20,2)+A('M20 100A40 40 0 0 1 100 100Z','ad')+RAY(60,100,44,54,13,true)+A('M0 100H120V140H0Z','gnd')+A('M42 108Q50 98 58 108Q62 118 52 124Q42 120 42 108Z','ad')+A('M44 104Q30 100 30 88Q30 80 38 82Q40 90 46 96M56 104Q64 94 62 84Q56 80 54 86')+A('M56 122Q80 128 88 108Q94 88 78 80Q72 78 72 86')+A('M72 86L68 76L76 82Z','f')+A('M44 112L34 116M45 117L36 124M56 114L66 118M54 120L62 128')+O(22,118,4,'fp')+A('M22 122V134'),
+/* 14 Temperance */()=>A('M44 52Q26 38 20 64Q34 58 44 68M76 52Q94 38 100 64Q86 58 76 68','ad')+HEAD(60,42,6)+O(60,42,11)+ROBE(60,49,30,56)+A('M28 84H44L42 98H30Z','ad')+A('M76 92H92L90 106H78Z','ad')+A('M44 88Q62 66 80 94')+A('M14 124Q37 116 60 124T106 124M20 132Q40 126 60 132T100 132'),
+/* 15 Devil */()=>A(PENTA(60,26,12,Math.PI))+O(60,26,14)+A('M52 62Q42 50 46 40M68 62Q78 50 74 40')+A('M50 74Q22 58 14 92Q30 86 40 98M70 74Q98 58 106 92Q90 86 80 98','ad')+HEAD(60,64,10)+ROBE(60,74,28,34)+O(56,63,1.6,'fr')+O(64,63,1.6,'fr')+A('M38 116Q60 128 82 116')+HEAD(38,110,4)+HEAD(82,110,4)+A('M38 114V126M82 114V126'),
+/* 16 Tower */()=>A('M44 134L48 54H72L76 134Z','ad')+A('M46 54V46H52V50H58V46H64V50H70V46H74V54')+A('M56 70H64V80H56ZM56 96H64V106H56Z')+A('M62 34L68 22L76 34Z','f')+A('M100 6L82 42H92L76 80L82 50H72Z','f')+A('M30 126Q32 108 38 120Q42 110 44 128M80 128Q82 110 88 120Q94 112 98 128','fr')+O(26,60,3.5,'ad')+A('M26 64L30 76M26 68L20 74')+O(98,84,3.5,'ad')+A('M98 88L94 100')+S(20,24,2.5)+S(30,90,2),
+/* 17 Star */()=>S(60,28,12)+RAY(60,28,8,16,8)+S(26,44,3)+S(94,44,3)+S(20,66,2.5)+S(100,66,2.5)+S(40,22,2.5)+S(80,22,2.5)+HEAD(60,72)+A('M60 78L58 98L48 112M58 98L72 108M58 84L38 94M60 84L82 94')+A('M32 92H42L40 102H34Z','ad')+A('M78 92H88L86 102H80Z','ad')+A('M38 104Q34 114 28 122M84 104Q88 114 94 122')+A('M12 126Q36 118 60 126T108 126M18 134Q40 128 60 134T102 134'),
+/* 18 Moon */()=>O(60,38,17,'ad')+MOON(58,38,11)+RAY(60,38,21,29,16)+A('M10 134V88H36V134Z','ad')+A('M84 134V88H110V134Z','ad')+A('M10 88V82H16V86H22V82H28V86H34V82H36V88M84 88V82H90V86H96V82H102V86H108V82H110V88')+A('M54 134Q42 118 54 106Q66 94 54 84M66 134Q54 118 66 106Q78 94 66 84')+S(44,66,2.5)+S(76,70,2.5),
+/* 19 Sun */()=>O(60,42,17,'f')+RAY(60,42,21,33,16)+O(54,40,1.7,'k')+O(66,40,1.7,'k')+A('M52 48Q60 55 68 48','ak')+HEAD(60,98)+A('M60 104V120M60 108L48 98M60 108L72 98M60 120L54 132M60 120L66 132')+O(22,110,6,'f')+RAY(22,110,7,11,10)+A('M22 116V132')+O(98,110,6,'f')+RAY(98,110,7,11,10)+A('M98 116V132M0 132H120'),
+/* 20 Judgement */()=>A('M14 42Q22 28 36 34Q46 22 64 32Q80 22 94 36Q106 38 106 48Z','ad')+A('M60 40Q36 34 24 56Q40 52 52 58M60 40Q84 34 96 56Q80 52 68 58','ad')+HEAD(60,26)+ROBE(60,32,16,22)+A('M66 32L98 20L102 30L70 38Z','f')+A('M74 40L44 112M84 40V112M94 40L112 112')+[28,60,92].map(x=>HEAD(x,102,3.5)+A(`M${x} 106V120M${x} 110L${x-7} 102M${x} 110L${x+7} 102`)).join('')+A('M8 128H112'),
+/* 21 World */()=>`<ellipse class="a" cx="60" cy="72" rx="34" ry="46"/>`+Array.from({length:18},(_,i)=>{const a=i/18*6.283;return O((60+37*Math.cos(a)).toFixed(1),(72+49*Math.sin(a)).toFixed(1),2,'f')}).join('')+HEAD(60,50)+A('M60 56Q56 70 60 84Q64 96 54 110M60 84Q72 94 72 108M58 62Q82 62 80 80')+S(18,22,5)+S(102,22,5)+S(18,126,5)+S(102,126,5)+O(60,25,2,'fr')
+];
+function art(n){
+  const r=rng(n+11);let bg='';
+  for(let i=0;i<7;i++)bg+=O((6+r()*108).toFixed(1),(6+r()*128).toFixed(1),.9,'f dim');
+  return `<svg viewBox="0 0 120 140" aria-hidden="true">${bg}${ILL[n]()}</svg>`;
+}
+const ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const TAROT=[
+["The Fool","A leap into the unknown. Even you, who like to see the whole floor, are being asked to step before the map is finished.","Recklessness wearing the mask of courage. Look first. Your instincts are sharper than your impulses."],
+["The Magician","You already hold every tool. Focus is your sorcery, and nobody focuses like you.","Power scattered, or used to manipulate. Ask who is really being enchanted."],
+["The High Priestess","Silence is the answer. What you sense beneath the words is the truth.","A secret kept too long becomes a wall. Something wants to be said aloud."],
+["The Empress","Abundance through tenderness. Let yourself be cared for as fiercely as you care.","Giving until you’re empty. Refill your own well before the next gift."],
+["The Emperor","Structure and sovereignty. You build boundaries that others can feel.","Control tightening into rigidity. Hold the reins, not the throat."],
+["The Hierophant","Wisdom handed down. Learn from someone who has walked through what you fear.","Rules that no longer fit. You are allowed to write your own rite."],
+["The Lovers","A choice made with the whole heart. Intimacy asks you to be seen, not only to see.","Distance disguised as discretion. Vulnerability is the only way through."],
+["The Chariot","Will in motion. Hold your opposing forces by the same reins and move.","Pulled in two directions. Stop, and decide which road is yours."],
+["Strength","Gentle power. The softest hand can calm the fiercest creature, including the one inside you.","Self-doubt dims your fire. You are more capable than your fear says."],
+["The Hermit","Solitude with a lantern. The answer comes when you go inward, not out.","Isolation has outlasted its purpose. Someone is waiting to be let in."],
+["Wheel of Fortune","The cycle turns, and it turns in your favour. Trust the timing.","A setback that is only a turn of the wheel. Resist the urge to force it."],
+["Justice","Truth, weighed fairly. What you’ve done returns to you, clean and clear.","A verdict made in anger. Seek the full story before you decide."],
+["The Hanged Man","Surrender as strategy. Seeing from upside down shows what was always there.","Stalling dressed as patience. The pause has done its work."],
+["Death","The card the scorpion was made for. An ending that clears the ground for something true.","Clinging to what has already gone. Let it fall. It will become soil for something new."],
+["Temperance","Balance, patience, alchemy. Blend the extremes into something you can drink.","Excess in one direction. Return to the middle, gently."],
+["The Devil","A chain you chose. Notice what you cling to, and ask whether it still serves you.","The lock is loosening. You are closer to freedom than it feels."],
+["The Tower","A sudden collapse of what was false. Painful, and also a clearing of sky.","A shake you’ve been avoiding. Better to take it down yourself than wait."],
+["The Star","Hope after the storm. Healing arrives quietly, like starlight.","Faith flickering. Rest. The light hasn’t left, only your attention."],
+["The Moon","Dreams, tides, intuition. Not everything needs explaining to be true.","The fog is beginning to lift. A hidden thing is about to be revealed."],
+["The Sun","Warmth, clarity, joy without apology. Step out of the shadows and let it find you.","Joy dimmed, not gone. Let the small lights count."],
+["Judgement","A call to rise. Forgive the past self who didn’t know what you know now.","Self-judgement louder than it needs to be. Hear the call anyway."],
+["The World","Completion. A whole cycle closes, and you are not who you were when it began.","One last thread left loose. Finish it and the circle is yours."]
+];
+const CLOSE=["Scorpio, you were never afraid of the dark. Read these cards the way you read people: for what’s underneath.","Nothing here is fixed. A card is a mirror, and you decide what it reflects.","The pattern is yours to rewrite. Take what’s true and leave the rest in the dark.","Past, present, future: one thread, and your hand is on it.","Sit with it for a night before you act. The moon will help."];
+const backArt=`<svg class="sigil" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="46" stroke-dasharray="1 4"/><path d="M60 8L68 52L112 60L68 68L60 112L52 68L8 60L52 52Z"/><path d="M60 30L90 60L60 90L30 60Z"/><circle cx="60" cy="60" r="9"/><circle class="fillme" cx="60" cy="60" r="2.5"/></svg>`;
+const SPREADS={
+  three:[["Past","what shaped you"],["Present","what surrounds you"],["Future","what is rising"]],
+  celtic:[["Heart","the matter at hand"],["Crossing","what challenges you"],["Foundation","what lies beneath"],["Recent past","what is fading"],["Crown","what you reach for"],["Near future","what comes next"],["Self","how you stand"],["Surroundings","who and what is near"],["Hopes and fears","what you wish and dread"],["Outcome","where the path leads"]]
+};
+const CELTIC_AT=[[2,2],[2,2],[3,2],[2,1],[1,2],[2,3],[4,4],[3,4],[2,4],[1,4]];
+let mode='three',drawn=[],flipped=0;
+const cardsEl=()=>$$('#spread .tcard');
+const backHTML=`<span class="inner"><span class="face back">${backArt}</span><span class="face front"></span></span>`;
+const faceHTML=(i,rev)=>`<span class="num">${ROMAN[i]}</span><span class="art">${art(i)}</span><span class="name">${TAROT[i][0]}</span><span class="revtag">${rev?'reversed':''}</span>`;
+function buildSpread(){
+  const pos=SPREADS[mode],sp=$('#spread');
+  sp.className='spread '+mode;
+  sp.innerHTML=pos.map((p,i)=>{
+    const st=mode==='celtic'?`grid-area:${CELTIC_AT[i][0]}/${CELTIC_AT[i][1]};`:'';
+    return `<figure class="slot${mode==='celtic'&&i===1?' cross':''}" style="margin:0;${st}" id="slot${i}"><button class="tcard" type="button" aria-disabled="${mode==='celtic'&&i===1}" data-i="${i}" aria-label="${p[0]} card, face down. Press to draw and turn it over.">${(mode==='celtic'&&i===1?backHTML.replace(backArt,backArt+'<em class="xtag">Crossing</em>'):backHTML).replace('class="face front"','class="face front" id="front'+i+'"')}</button><figcaption>${p[0]}<small>${p[1]}</small></figcaption></figure>`;
+  }).join('');
+  cardsEl().forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.i;if(!drawn.length){drawCards();setTimeout(()=>flip(k),reduce?0:520)}else flip(k)}));
+  drawn=[];flipped=0;$('#reading').hidden=true;$('#revealAll').hidden=true;
+  $('#tstatus').textContent=mode==='celtic'?'Tap any card, or press Shuffle and draw. Turn the Heart first. The sideways card is the Crossing, laid across it.':'Tap any card, or press Shuffle and draw.';
+}
+function drawCards(){
+  const n=SPREADS[mode].length;
+  drawn=shuffle([...Array(22).keys()]).slice(0,n).map(i=>({i,rev:Math.random()<.3}));flipped=0;
+  $('#reading').hidden=true;
+  if(mode==='celtic'){const x=$('#slot1');if(x)x.style.pointerEvents=''}
+  drawn.forEach((c,k)=>{
+    const f=$('#front'+k);f.className='face front'+(c.rev?' rev':'');f.innerHTML=faceHTML(c.i,c.rev);
+    const b=cardsEl()[k];b.classList.remove('flipped');b.setAttribute('aria-disabled',mode==='celtic'&&k===1);b.setAttribute('aria-label',SPREADS[mode][k][0]+' card, face down. Press to turn it over.');
+    const s=$('#slot'+k);s.classList.remove('shuffling');void s.offsetWidth;if(!reduce&&!(mode==='celtic'&&k===1))s.classList.add('shuffling');
+  });
+  $('#revealAll').hidden=false;$('#revealAll').textContent=n>3?'Turn all '+n:'Turn all three';
+  $('#tstatus').textContent=n+' cards are down. Turn each one over.';
+}
+function flip(k){
+  const b=cardsEl()[k];
+  if(!drawn.length||b.classList.contains('flipped'))return;
+  if(mode==='celtic'&&k===1&&!cardsEl()[0].classList.contains('flipped')){$('#tstatus').textContent='Turn the Heart first, then the Crossing.';return}
+  b.classList.add('flipped');flipped++;Sound.pick();
+  if(mode==='celtic'&&k===0){const x=$('#slot1');if(x)x.style.pointerEvents='auto';cardsEl()[1].setAttribute('aria-disabled','false')}
+  const c=drawn[k];b.setAttribute('aria-label',`${SPREADS[mode][k][0]}: ${TAROT[c.i][0]}${c.rev?', reversed':''}`);
+  if(flipped===drawn.length)showReading();
+}
+function showReading(){
+  const q=$('#tq').value.trim(),pos=SPREADS[mode];
+  let h=q?`<p class="ask">You asked: “${esc(q)}”</p>`:'';
+  drawn.forEach((c,k)=>{h+=`<h3>${pos[k][0]}: ${TAROT[c.i][0]}${c.rev?'<small>reversed</small>':''}</h3><p>${TAROT[c.i][c.rev?2:1]}</p>`});
+  h+=`<p class="close">${pick(CLOSE)}</p>`;
+  const r=$('#reading');r.innerHTML=h;r.hidden=false;
+  $('#tstatus').textContent='The spread is read.';$('#revealAll').hidden=true;
+  setTimeout(()=>r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),700);
+}
+$('#shuffle').addEventListener('click',()=>{
+  const had=drawn.length>0;
+  cardsEl().forEach(b=>b.classList.remove('flipped'));
+  setTimeout(drawCards,had?650:0);
+});
+$('#revealAll').addEventListener('click',async()=>{for(let k=0;k<drawn.length;k++){flip(k);await sleep(420)}});
+$$('#modeSeg .chip').forEach(c=>c.addEventListener('click',()=>{mode=c.dataset.m;$$('#modeSeg .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));buildSpread()}));
+buildSpread();
+(function(){
+  const d=new Date(),r=rng(d.getFullYear()*400+d.getMonth()*32+d.getDate()+7);
+  const i=Math.floor(r()*22),rev=r()<.25,b=$('#dailyBtn');
+  b.innerHTML=backHTML.replace('class="face front"','class="face front'+(rev?' rev':'')+'"');
+  b.querySelector('.front').innerHTML=faceHTML(i,rev);
+  b.addEventListener('click',()=>{if(b.classList.contains('flipped'))return;b.classList.add('flipped');Sound.pick();$('#dailyText').innerHTML=`<strong>${TAROT[i][0]}${rev?' (reversed)':''}.</strong> ${TAROT[i][rev?2:1]}`;b.setAttribute('aria-label','Card of the day: '+TAROT[i][0])});
+})();
+
+/* ---------- oracle ---------- */
+const ANS=[
+["It is written in the stars.","y"],["Without a shadow of doubt.","y"],["Yes, and sooner than you think.","y"],["The signs align.","y"],["Trust the pull you already feel.","y"],["All paths lead to yes.","y"],["She who asks already knows. Yes.","y"],["Rise, and take it.","y"],
+["The veil is thick. Ask again at moonrise.","m"],["Not yet revealed.","m"],["Some secrets keep themselves.","m"],["Watch what they do, not what they say.","m"],["Your heart knows. Your mind is stalling.","m"],["The answer is still becoming.","m"],
+["The stars turn away.","n"],["Not this time.","n"],["Do not wager on it.","n"],["No, and you already know why.","n"],["Walk away. Quietly.","n"],["Let it burn.","n"]
+];
+let lastA=-1,busy=false;
+async function askOracle(){
+  if(busy)return;
+  const q=$('#oq').value.trim(),win=$('#win'),msg=$('#omsg');
+  if(!q){msg.textContent='Ask something first. The dark has no patience for vague.';msg.className='note bad';$('#oq').focus();return}
+  msg.textContent='';msg.className='note';busy=true;
+  win.classList.add('fade');
+  const orb=$('#orb');orb.classList.remove('shaking');void orb.offsetWidth;orb.classList.add('shaking');
+  await sleep(reduce?100:950);
+  let i;do{i=Math.floor(Math.random()*ANS.length)}while(i===lastA);lastA=i;
+  win.className='win '+ANS[i][1]+' fade';win.textContent=ANS[i][0];Sound.pick();
+  await sleep(60);win.classList.remove('fade');busy=false;
+}
+$('#orb').addEventListener('click',askOracle);$('#ask').addEventListener('click',askOracle);
+$('#oq').addEventListener('keydown',e=>{if(e.key==='Enter')askOracle()});
+
+/* ---------- whispers ---------- */
+let qBusy=false,qFilter='All',curQ=null,kept=store.get('scorpio-kept',[]);
+(function(){
+  $('#chips').innerHTML=['All',...Object.keys(Q)].map(k=>`<button class="chip" type="button" aria-pressed="${k==='All'}" data-k="${k}">${k}</button>`).join('');
+  $$('#chips .chip').forEach(c=>c.addEventListener('click',()=>{qFilter=c.dataset.k;$$('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));nextQuote()}));
+})();
+async function nextQuote(){
+  if(qBusy)return;qBusy=true;
+  const el=$('#quote'),pool=ALLQ.filter(q=>qFilter==='All'||q.k===qFilter);
+  let n;do{n=pick(pool)}while(pool.length>1&&curQ&&n.t===curQ.t);
+  if(curQ&&!reduce){el.classList.add('out');await sleep(320)}
+  curQ=n;el.innerHTML=`“${esc(n.t)}”<cite>${n.k}</cite>`;el.classList.remove('out');
+  $('#qmsg').textContent='';$('#qkeep').textContent=kept.includes(n.t)?'Kept':'Keep this one';qBusy=false;
+}
+function renderKept(){
+  const w=$('#kept');w.hidden=!kept.length;
+  $('#keptList').innerHTML=kept.map((t,i)=>`<li><span>“${esc(t)}”</span><button type="button" data-i="${i}" aria-label="Release this whisper">Release</button></li>`).join('');
+  $$('#keptList button').forEach(b=>b.addEventListener('click',()=>{kept.splice(+b.dataset.i,1);store.set('scorpio-kept',kept);renderKept();if(curQ)$('#qkeep').textContent=kept.includes(curQ.t)?'Kept':'Keep this one'}));
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
+$('#qnext').addEventListener('click',nextQuote);
+$('#qcopy').addEventListener('click',async()=>{if(qBusy||!curQ)return;const ok=await copyText(`“${curQ.t}”`);$('#qmsg').textContent=ok?'Copied.':'Copy isn’t available here. Select the text above instead.'});
+$('#qkeep').addEventListener('click',()=>{
+  if(qBusy||!curQ)return;
+  if(kept.includes(curQ.t)){$('#qmsg').textContent='Already kept.';return}
+  kept.unshift(curQ.t);store.set('scorpio-kept',kept);renderKept();$('#qkeep').textContent='Kept';$('#qmsg').textContent='Kept in the dark.';
+});
+nextQuote();renderKept();
+
+/* ---------- tabs (each tablist is independent) ---------- */
+$$('[role=tablist]').forEach(list=>{
+  const tabs=$$('[role=tab]',list);
+  const sel=t=>tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;const p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=!on});
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>sel(t));
+    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();sel(n)}});
+  });
+});
+
+/* ---------- cipher ---------- */
+const SEALS=[["the moon keeps secrets",3],["antares burns red",5],["only the brave descend",7],["ash becomes starlight",11],["she rises from the deep",13]];
+const enc=(s,k)=>s.toUpperCase().replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+k)%26+65));
+let ci=0,chints=0;
+function renderSeal(){
+  $('#cdots').innerHTML=SEALS.map((_,i)=>`<i class="${i<ci?'on':''}"></i>`).join('');
+  if(ci>=SEALS.length){$('#ctext').textContent='THE SEALS ARE BROKEN';$('#cmsg').innerHTML='<span class="ok">Every seal is open. Nothing stays hidden from you for long.</span>';$('#cgo').textContent='Play again';$('#chint').hidden=true;$('#cin').hidden=true;return}
+  $('#ctext').textContent=enc(SEALS[ci][0],SEALS[ci][1]);chints=0;$('#cin').value='';$('#cin').hidden=false;$('#chint').hidden=false;$('#cgo').textContent='Unseal';
+}
+function cGo(){
+  if(ci>=SEALS.length){ci=0;$('#cmsg').textContent='';renderSeal();return}
+  const a=$('#cin').value.toLowerCase().replace(/[^a-z]/g,'');
+  if(!a){$('#cmsg').innerHTML='<span class="bad">Type your answer first.</span>';return}
+  if(a===SEALS[ci][0].replace(/[^a-z]/g,'')){Sound.pick();$('#cmsg').innerHTML=`<span class="ok">The seal breaks: “${SEALS[ci][0]}”.</span>`;ci++;renderSeal();if(ci<SEALS.length)$('#cmsg').innerHTML=`<span class="ok">The seal breaks. The next one waits.</span>`}
+  else $('#cmsg').innerHTML='<span class="bad">Not quite. The seal holds. Try again, or ask for a hint.</span>';
+}
+$('#cgo').addEventListener('click',cGo);$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')cGo()});
+$('#chint').addEventListener('click',()=>{
+  const [p,k]=SEALS[ci];chints++;
+  const t=[`Every letter moved the same number of places. Try small shifts first.`,`The shift is ${k} places forward. Move each letter back by ${k}.`,`The first word is “${p.split(' ')[0]}”.`][Math.min(chints,3)-1];
+  $('#cmsg').innerHTML=`<span class="ok">${t}</span>`;
+});
+renderSeal();
+
+/* ---------- star memory ---------- */
+(function(){
+  const box=$('#starbox'),freqs=[261.63,293.66,329.63,392,440,523.25],stars=[];
+  let seq=[],pos=0,mode='idle',audio=null,sound=false,best=store.get('scorpio-best',0);
+  $('#sbest').textContent=best;
+  for(let i=0;i<6;i++){
+    const a=-Math.PI/2+i*Math.PI/3,b=document.createElement('button');
+    b.type='button';b.className='sbtn';b.setAttribute('aria-label','Star '+(i+1));b.setAttribute('aria-disabled','true');
+    b.style.left=`calc(50% + ${(Math.cos(a)*43).toFixed(1)}% - 32px)`;b.style.top=`calc(50% + ${(Math.sin(a)*43).toFixed(1)}% - 32px)`;
+    b.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3L38 26L61 32L38 38L32 61L26 38L3 32L26 26Z"/></svg>';
+    b.addEventListener('click',()=>press(i));box.appendChild(b);stars.push(b);
+  }
+  const say=t=>$('#smid').textContent=t;
+  function tone(i){
+    if(!sound)return;
+    try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.value=freqs[i];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.6)}catch(e){}
+  }
+  async function flash(i,d,cls){const b=stars[i];b.classList.add('lit');if(cls)b.classList.add(cls);tone(i);await sleep(d);b.classList.remove('lit','wrong');}
+  const setEnabled=on=>stars.forEach(b=>b.setAttribute('aria-disabled',on?'false':'true'));
+  async function round(){
+    mode='show';setEnabled(false);say('Watch the sky');$('#sround').textContent=seq.length;
+    await sleep(600);
+    for(const i of seq){await flash(i,Math.max(240,430-seq.length*14));await sleep(150)}
+    mode='input';pos=0;setEnabled(true);say('Your turn');
+  }
+  function next(){seq.push(Math.floor(Math.random()*6));round()}
+  async function press(i){
+    if(mode==='idle'||mode==='over'){say(mode==='idle'?'Press Begin to start':'Press Try again to play');return}
+    if(mode!=='input')return;
+    if(i===seq[pos]){
+      flash(i,220);pos++;
+      if(pos===seq.length){
+        mode='wait';setEnabled(false);
+        if(seq.length>best){best=seq.length;store.set('scorpio-best',best);$('#sbest').textContent=best}
+        say('Round '+seq.length+' cleared');await sleep(900);next();
+      }
+    }else{
+      mode='over';setEnabled(false);flash(i,500,'wrong');
+      const done=seq.length-1;say(done>0?`The stars slip away. You held ${done} round${done>1?'s':''}.`:'The stars slip away.');
+      $('#sgo').textContent='Try again';
+    }
+  }
+  $('#sgo').addEventListener('click',()=>{if(mode==='show'||mode==='wait')return;seq=[];$('#sgo').textContent='Restart';next()});
+  $('#ssound').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',sound)});
+})();
+
+/* ---------- riddles ---------- */
+const RID=[
+{q:"I am born when the sun dies and I leave no footprints. The more of me there is, the less you see.",a:["darkness","dark","night"],h:"You switch on a lamp to chase me away."},
+{q:"I follow you in the light and vanish in the dark. I copy every move you make, yet I never speak.",a:["shadow","your shadow"],h:"Stand beneath a lamp and look down."},
+{q:"What can you keep only after you have given it to someone?",a:["word","your word","promise","a promise","my word"],h:"Trust is built on it."},
+{q:"I have no light of my own, yet I rule the tides. I wax, I wane, and I am watched by every scorpion.",a:["moon","the moon"],h:"She is full once a month."},
+{q:"I fall without breaking, and I break without falling.",a:["night and day","day and night","nightfall and daybreak","night day","day night"],h:"Think of the sky’s two moods."},
+{q:"I am the scorpion’s red heart, a rival to the red planet. Find me low in the summer sky.",a:["antares"],h:"The star Alpha Scorpii."},
+{q:"I burn so that I may begin again, and my ashes are my cradle.",a:["phoenix","a phoenix","the phoenix"],h:"A bird of legend."}
+];
+(function(){
+  let order=shuffle(RID.map((_,i)=>i)),idx=0,solved=0;
+  const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(a|an|the) /,'');
+  $('#rtotal').textContent=RID.length;
+  function show(){
+    if(idx>=order.length){$('#rtext').textContent='The veil lifts. You have met every riddle.';$('#rin').hidden=true;$('#rgo').textContent='Begin again';$('#rhint').hidden=true;$('#rreveal').hidden=true;return}
+    $('#rtext').textContent=RID[order[idx]].q;$('#rin').value='';$('#rin').hidden=false;$('#rgo').textContent='Answer';$('#rhint').hidden=false;$('#rreveal').hidden=false;
+  }
+  function check(){
+    if(idx>=order.length){order=shuffle(order);idx=0;solved=0;$('#rsolved').textContent=0;$('#rmsg').textContent='';show();return}
+    const v=norm($('#rin').value);
+    if(!v){$('#rmsg').innerHTML='<span class="bad">Type an answer first.</span>';return}
+    const r=RID[order[idx]];
+    if(r.a.some(x=>norm(x)===v)){Sound.pick();solved++;idx++;$('#rsolved').textContent=solved;$('#rmsg').innerHTML='<span class="ok">Yes. The veil parts a little.</span>';show()}
+    else $('#rmsg').innerHTML='<span class="bad">Not that. Think about what the riddle is not saying.</span>';
+  }
+  $('#rgo').addEventListener('click',check);$('#rin').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  $('#rhint').addEventListener('click',()=>{$('#rmsg').innerHTML=`<span class="ok">${RID[order[idx]].h}</span>`});
+  $('#rreveal').addEventListener('click',()=>{const r=RID[order[idx]];$('#rmsg').innerHTML=`<span class="ok">The answer was “${r.a[0]}”.</span>`;idx++;show()});
+  show();
+})();
+
+/* ---------- bonds ---------- */
+const BOND=[
+["Aries",62,"Both Mars-touched, so passion is never the problem. Patience is."],
+["Taurus",88,"Your opposite across the wheel. You each want loyalty, and neither of you will blink first. Magnetic and devoted."],
+["Gemini",48,"They want to talk about everything. You want to know what they aren’t saying. Curiosity can bridge it if neither plays games."],
+["Cancer",94,"Water meets water. They give you the safety to be soft, and you give them the courage to stay."],
+["Leo",66,"Two fixed signs, two crowns. Dazzling when you share the stage, combustible when you each need the last word."],
+["Virgo",86,"Quiet devotion. They notice the small things you never say aloud, and they do something about them."],
+["Libra",70,"Charm meets depth. They keep the lamp lit while you check the corners. Trust is slow here, and lasting."],
+["Scorpio",82,"A mirror with teeth. Instant recognition, total understanding, and the occasional standoff of equal silences."],
+["Sagittarius",50,"They want open sky. You want a locked door with one key. Growth lives in the negotiation."],
+["Capricorn",90,"Ambition and endurance. Neither of you does anything halfway, and together you build things that last."],
+["Aquarius",55,"Both fixed, both stubborn, both mysterious in different ways. Fascinating, unpredictable, occasionally maddening."],
+["Pisces",96,"The deepest water. Dreamlike, intuitive, nearly telepathic. Just remember to say a few things out loud."]
+];
+(function(){
+  $('#signs').innerHTML=BOND.map((b,i)=>`<button class="sign" type="button" aria-pressed="false" data-i="${i}">${b[0]}</button>`).join('');
+  $$('.sign').forEach(s=>s.addEventListener('click',()=>{
+    $$('.sign').forEach(x=>x.setAttribute('aria-pressed',x===s));
+    const b=BOND[+s.dataset.i],p=b[1];
+    $('#gval').style.strokeDashoffset=(326.7*(1-p/100)).toFixed(1);
+    $('#gpct').textContent=p+'%';
+    $('#gtitle').textContent=p>=90?'A tidal match':p>=80?'A slow, deep burn':p>=60?'Spark and static':'Tension worth studying';
+    $('#bondtext').textContent=`Scorpio and ${b[0]}: ${b[2]}`;
+  }));
+})();
+
+/* ---------- burn a secret ---------- */
+(function(){
+  const ta=$('#secret'),btn=$('#burnBtn'),msg=$('#bmsg'),cv=$('#ember');
+  function embers(){
+    if(reduce)return;
+    cv.width=cv.clientWidth;cv.height=cv.clientHeight;const x=cv.getContext('2d'),W=cv.width,H=cv.height;
+    const ps=Array.from({length:90},()=>({x:W*.08+Math.random()*W*.84,y:H*(.45+Math.random()*.45),vx:(Math.random()-.5)*.7,vy:-(.5+Math.random()*1.8),l:.6+Math.random()*.6,s:1+Math.random()*2.4}));
+    const t0=performance.now();
+    (function f(t){
+      const e=t-t0;x.clearRect(0,0,W,H);let alive=false;
+      for(const p of ps){p.x+=p.vx+Math.sin((e+p.y*8)/300)*.3;p.y+=p.vy;p.l-=.009;if(p.l>0){alive=true;x.globalAlpha=Math.min(1,p.l);x.fillStyle=p.l>.6?'#ffd9a8':p.l>.3?'#e0607a':'#7a1738';x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fill()}}
+      if(alive&&e<3500)requestAnimationFrame(f);else x.clearRect(0,0,W,H);
+    })(t0);
+  }
+  btn.addEventListener('click',async()=>{
+    if(!ta.value.trim()){msg.textContent='Write something first. Fire needs fuel.';msg.className='note bad';return}
+    msg.className='note';msg.textContent='';btn.disabled=true;
+    ta.classList.add('burning');embers();
+    await sleep(reduce?200:2300);
+    ta.value='';ta.classList.remove('burning');btn.disabled=false;
+    msg.textContent='It’s ash now. No one will ever know.';
+  });
+})();
+
+/* ===================== v3 features ===================== */
+const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const parseDay=v=>new Date(v+'T12:00:00');
+let sampleFn=null,ttsNs=null,dlNs=null;
+(async()=>{try{if(window.claude&&typeof claude.use==='function'){sampleFn=await claude.use('sample');dlNs=await claude.use('downloads')}}catch(e){}
+  await sleep(0);document.dispatchEvent(new Event('caps'))})();
+
+/* ---------- moon ---------- */
+const SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+const moonAge=d=>{const x=((d.getTime()-REF)/864e5)%SYN;return x<0?x+SYN:x};
+const PHASES=[[.03,"New moon","A blank page for the one who always rewrites. Set an intention and tell no one."],[.22,"Waxing crescent","Small flames first. Feed one plan quietly."],[.28,"First quarter","Resistance shows up here. This is where you decide, and you decide well."],[.47,"Waxing gibbous","Refine and polish. Your patience is a form of power."],[.53,"Full moon","Everything surfaces tonight, including what you hid from yourself. Feel it, then let it be seen."],[.72,"Waning gibbous","Share what you’ve learned, or keep it, as only you can."],[.78,"Last quarter","Release what weighs on the heart. Forgive, or at least let go."],[.97,"Waning crescent","Rest, dream, restore. The next cycle is already gathering."],[1.01,"New moon","A blank page for the one who always rewrites. Set an intention and tell no one."]];
+const phaseOf=age=>PHASES.find(p=>age/SYN<p[0]);
+function moonSvg(age,size,id){
+  const f=age/SYN,c=Math.cos(2*Math.PI*f),rx=Math.abs(c)*100,ill=(1-Math.cos(2*Math.PI*f))/2;
+  const lit=f<.5?`M110 10A100 100 0 0 1 110 210A${rx.toFixed(1)} 100 0 0 ${c>0?0:1} 110 10Z`:`M110 10A100 100 0 0 0 110 210A${rx.toFixed(1)} 100 0 0 ${c>0?1:0} 110 10Z`;
+  const r=rng(41);let craters='';
+  for(let i=0;i<24;i++){const a=r()*6.283,d=Math.sqrt(r())*90,x=110+d*Math.cos(a),y=110+d*Math.sin(a),s=1.5+r()*4.8;craters+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(1)}" fill="url(#mk${id})" stroke="rgba(70,60,44,.38)" stroke-width=".6"/>`}
+  const big=[[80,102,6.5],[96,172,7.5],[58,88,3.6],[150,58,4.6],[178,122,5.4],[128,150,5.8],[44,128,4.2]].map(([x,y,s])=>`<circle cx="${x}" cy="${y}" r="${s}" fill="url(#mk${id})" stroke="rgba(70,60,44,.5)" stroke-width=".8"/>`).join('');
+  let rays='';for(let i=0;i<20;i++){const a=r()*6.283,L=28+r()*62;rays+=`M96 172L${(96+L*Math.cos(a)).toFixed(1)} ${(172+L*Math.sin(a)).toFixed(1)}`}
+  const maria=`<path d="M66 62C70 46 96 42 108 54C118 66 108 82 92 86C76 90 62 76 66 62Z"/><path d="M112 66C116 54 134 54 138 66C142 78 130 88 120 84C112 80 108 74 112 66Z"/><path d="M120 96C128 88 148 90 152 100C156 112 140 120 128 114C118 110 114 102 120 96Z"/><path d="M40 92C44 74 60 74 66 88C70 100 62 112 66 126C68 140 52 150 42 138C32 124 34 106 40 92Z"/><path d="M78 120C90 112 104 120 100 134C96 146 80 146 76 134C74 128 74 124 78 120Z"/><path d="M142 120C152 116 162 122 160 134C158 144 146 146 142 138C138 132 138 124 142 120Z"/><ellipse cx="170" cy="84" rx="9" ry="6.5"/>`;
+  const hx=f<.5?.64:.36;
+  return `<svg viewBox="-30 -30 280 280" width="${size}" height="${size}" role="img" aria-label="Moon, ${age.toFixed(1)} days old"><defs>
+<radialGradient id="mb${id}" cx="${hx}" cy=".32" r=".85"><stop offset="0" stop-color="#fffbef"/><stop offset=".4" stop-color="#efe6cf"/><stop offset=".78" stop-color="#c3b690"/><stop offset="1" stop-color="#7d725a"/></radialGradient>
+<radialGradient id="mk${id}" cx=".62" cy=".62" r=".7"><stop offset="0" stop-color="#fffbef" stop-opacity=".16"/><stop offset=".7" stop-color="#5c523d" stop-opacity=".22"/><stop offset="1" stop-color="#3f3829" stop-opacity=".4"/></radialGradient>
+<radialGradient id="ml${id}" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0b0610" stop-opacity=".6"/></radialGradient>
+<radialGradient id="mh${id}"><stop offset=".68" stop-color="#e3cfa6" stop-opacity=".38"/><stop offset="1" stop-color="#e3cfa6" stop-opacity="0"/></radialGradient>
+<filter id="mt${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="mr${id}"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="mn${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .22  1.3 0 0 0 -.46"/></filter>
+<clipPath id="md${id}"><circle cx="110" cy="110" r="100"/></clipPath>
+<mask id="mm${id}" maskUnits="userSpaceOnUse" x="-30" y="-30" width="280" height="280"><rect x="-30" y="-30" width="280" height="280" fill="#000"/><path d="${lit}" fill="#fff" stroke="#fff" stroke-width="6" filter="url(#mt${id})"/></mask>
+<g id="tx${id}"><circle cx="110" cy="110" r="101" fill="url(#mb${id})"/><g filter="url(#mr${id})" fill="#7b7059" opacity=".5">${maria}</g><path d="${rays}" stroke="#fffbef" stroke-opacity=".34" stroke-width=".6" fill="none"/>${craters}${big}<rect x="10" y="10" width="200" height="200" filter="url(#mn${id})" opacity=".6"/></g>
+</defs>
+<circle cx="110" cy="110" r="136" fill="url(#mh${id})" opacity="${(.25+ill*.75).toFixed(2)}"/>
+<g clip-path="url(#md${id})"><circle cx="110" cy="110" r="100" fill="#150d1d"/><use href="#tx${id}" opacity=".07"/><g mask="url(#mm${id})"><use href="#tx${id}"/></g><circle cx="110" cy="110" r="100" fill="url(#ml${id})"/></g>
+<circle cx="110" cy="110" r="100" fill="none" stroke="#e3cfa6" stroke-opacity=".28"/></svg>`;
+}
+(function(){
+  const inp=$('#mDate'),fmt=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+  function render(){
+    const v=inp.value?parseDay(inp.value):new Date(),age=moonAge(v),ph=phaseOf(age),ill=Math.round((1-Math.cos(2*Math.PI*age/SYN))/2*100);
+    $('#moonSvg').innerHTML=moonSvg(age,330,'main');
+    $('#mPhase').textContent=ph[1];$('#mLine').textContent=ph[2];
+    $('#mIll').textContent=ill+'%';$('#mAge').textContent=age.toFixed(1)+' days';
+    const nf=age<SYN/2?SYN/2-age:SYN*1.5-age;
+    $('#mFull').textContent=fmt(new Date(v.getTime()+nf*864e5));$('#mNew').textContent=fmt(new Date(v.getTime()+(SYN-age)*864e5));
+  }
+  inp.value=todayStr();inp.addEventListener('input',render);
+  $('#mToday').addEventListener('click',()=>{inp.value=todayStr();render()});render();
+})();
+
+/* ---------- star weaver ---------- */
+(function(){
+  const svg=$('#weaveSvg'),msg=$('#wMsg'),NS='http://www.w3.org/2000/svg';
+  const sc=P=>P.map(p=>[Math.round((p[0]-310)*.52+95),Math.round((p[1]-110)*.52+38)]);
+  const SK=[
+    {n:'Scorpius',pts:sc([[720,110],[690,165],[640,200],[610,260],[570,300],[555,360],[530,430],[490,490],[430,525],[370,520],[330,480],[310,430],[320,380],[360,350],[385,372],[685,255],[735,205]]),e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[2,15],[1,16]],t:'The scorpion that Artemis sent against Orion. Its heart, Antares, is a red supergiant.'},
+    {n:'Cassiopeia',pts:[[60,170],[130,95],[200,150],[270,85],[340,140]],e:[[0,1],[1,2],[2,3],[3,4]],t:'A vain queen set among the stars, circling the pole forever.'},
+    {n:'The Big Dipper',pts:[[40,95],[100,115],[160,125],[215,140],[225,200],[310,205],[318,145]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],t:'Part of Ursa Major, the great bear. Its two bowl stars point to the North Star.'},
+    {n:'Orion',pts:[[200,40],[140,85],[262,80],[170,155],[200,148],[232,142],[140,250],[262,245]],e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]],t:'The hunter. Scorpius rises as he sets, so the two are never in the sky together.'}
+  ];
+  let order=shuffle(SK.map((_,i)=>i)),oi=0,cur,found,sel,done,real,stars;
+  const key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+  function mk(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+  function build(){
+    cur=SK[order[oi%order.length]];found=new Set();sel=null;done=false;
+    real=new Set(cur.e.map(e=>key(e[0],e[1])));
+    svg.innerHTML='';const lines=mk('g',{});svg.appendChild(lines);
+    const pts=cur.pts.map(p=>[...p]),r=rng(Math.floor(Math.random()*9999)+1);let tries=0;
+    while(pts.length<cur.pts.length+13&&tries++<400){const p=[24+r()*352,24+r()*252];if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>34))pts.push(p)}
+    stars=pts.map((p,i)=>{
+      const g=mk('g',{class:'sg',tabindex:0,role:'button','aria-label':'Star '+(i+1)});
+      g.appendChild(mk('circle',{cx:p[0],cy:p[1],r:16,fill:'transparent'}));
+      g.appendChild(mk('circle',{class:'vis',cx:p[0],cy:p[1],r:i<cur.pts.length?4:3.2}));
+      const act=()=>click(i);
+      g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+      svg.appendChild(g);return{g,p};
+    });
+    svg.lines=lines;
+    msg.className='note';msg.textContent=`The sky holds ${cur.e.length} true lines. Decoy stars are mixed in.`;
+  }
+  function flash(a,b){[a,b].forEach(i=>{stars[i].g.classList.add('bad')});setTimeout(()=>[a,b].forEach(i=>stars[i].g.classList.remove('bad')),420)}
+  function click(i){
+    if(done)return;
+    if(sel===null){sel=i;stars[i].g.classList.add('sel');return}
+    if(sel===i){stars[i].g.classList.remove('sel');sel=null;return}
+    const a=sel,k=key(a,i);stars[a].g.classList.remove('sel');sel=null;
+    if(real.has(k)&&!found.has(k)){
+      found.add(k);const A=stars[a].p,B=stars[i].p;
+      svg.lines.appendChild(mk('path',{class:'wl',pathLength:1,d:`M${A[0]} ${A[1]}L${B[0]} ${B[1]}`}));
+      Sound.pick();msg.className='note';msg.textContent=`Lines found: ${found.size} of ${cur.e.length}`;
+      if(found.size===cur.e.length){done=true;const t=mk('text',{x:200,y:288});t.textContent=cur.n;svg.appendChild(t);msg.className='note ok';msg.textContent=`${cur.n}. ${cur.t}`}
+    }else{flash(a,i);msg.className='note bad';msg.textContent='That isn’t a true line. Look for the shape, not the brightness.'}
+  }
+  $('#wNext').addEventListener('click',()=>{oi++;build()});
+  $('#wHint').addEventListener('click',()=>{
+    if(done)return;const e=cur.e.find(e=>!found.has(key(e[0],e[1])));if(!e)return;
+    e.forEach(i=>{stars[i].g.classList.add('pulse')});setTimeout(()=>e.forEach(i=>stars[i].g.classList.remove('pulse')),1700);
+  });
+  build();
+})();
+
+/* ---------- sigil maker (shared) ---------- */
+function sigilSvg(text,size,bg){
+  const L=[...new Set(text.toUpperCase().replace(/[^A-Z]/g,'').replace(/[AEIOU]/g,'').split(''))];
+  if(L.length<2)return null;
+  let h=0;for(const ch of text)h=(h*31+ch.charCodeAt(0))>>>0;
+  const r=rng(h%9000+7);
+  const pts=L.map((c,i)=>{const a=(c.charCodeAt(0)-65)/26*Math.PI*2-Math.PI/2,rad=i%2?50:76;return[100+rad*Math.cos(a),100+rad*Math.sin(a)]});
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  const first=pts[0],last=pts[pts.length-1],ang=Math.atan2(last[1]-100,last[0]-100);
+  const bar=`M${(last[0]+7*Math.cos(ang+1.5708)).toFixed(1)} ${(last[1]+7*Math.sin(ang+1.5708)).toFixed(1)}L${(last[0]-7*Math.cos(ang+1.5708)).toFixed(1)} ${(last[1]-7*Math.sin(ang+1.5708)).toFixed(1)}`;
+  let dots='';for(let i=0;i<6;i++){const a=r()*6.283;dots+=`<circle cx="${(100+92*Math.cos(a)).toFixed(1)}" cy="${(100+92*Math.sin(a)).toFixed(1)}" r="2" fill="#e3cfa6"/>`}
+  const g='stroke="#e3cfa6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Sigil">${bg?'<rect width="200" height="200" fill="#0b0610"/>':''}<circle cx="100" cy="100" r="92" ${g} stroke-width="1.2"/><circle cx="100" cy="100" r="86" ${g} stroke-width=".6" stroke-dasharray="1 4"/><path d="M92 14A9 9 0 1 0 108 14A7 7 0 1 1 92 14Z" fill="#e3cfa6"/>${dots}<path d="${d}" ${g} stroke-width="1.8"/><circle cx="${first[0].toFixed(1)}" cy="${first[1].toFixed(1)}" r="4" ${g} stroke-width="1.5"/><path d="${bar}" ${g} stroke-width="2"/></svg>`;
+}
+(function(){
+  const out=$('#sgOut'),inp=$('#sgIn'),dl=$('#sgDl'),msg=$('#sgMsg');let cur=null;
+  out.innerHTML='<em>Your sigil will appear here.</em>';
+  function go(){
+    const t=inp.value.trim(),s=sigilSvg(t,300,false);
+    if(!s){msg.className='note bad';msg.textContent='Write a few more letters. Words with consonants make the richest sigils.';return}
+    msg.className='note';msg.textContent='Keep it private, or trace it somewhere only you will find it.';
+    out.innerHTML=s;cur=t;Sound.pick();dl.hidden=!dlNs;
+  }
+  document.addEventListener('caps',()=>{dl.hidden=!(dlNs&&cur)});
+  $('#sgGo').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  dl.addEventListener('click',()=>{
+    if(!dlNs||!cur)return;
+    const img=new Image();
+    img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1000;c.getContext('2d').drawImage(img,0,0,1000,1000);c.toBlob(b=>{dlNs.save({filename:'scorpio-sigil.png',data:b}).catch(()=>{})},'image/png')};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sigilSvg(cur,1000,true));
+  });
+})();
+
+/* ---------- candle ritual ---------- */
+(function(){
+  const COL={garnet:['#9b1d3e','Garnet: passion and courage'],gold:['#e3cfa6','Gold: clarity and abundance'],pearl:['#f3eaf1','Pearl: peace and protection'],black:['#2b2733','Black: shielding and release'],rose:['#e8a0b4','Rose: tenderness and love']};
+  const INT={protection:"I am held by the dark, not hidden by it. Nothing enters that I have not invited.",release:"I set down what is no longer mine to carry. The flame takes it, and I am lighter.",love:"I am worthy of devotion as deep as my own. I open, and I choose carefully.",clarity:"The fog lifts as the wax burns. I see what is true, and I act on it.",power:"I am the quiet in the storm and the sting in the dark. My will is steady."};
+  let col='garnet',int='protection',lit=false,t0=0,timer=null;
+  $('#cdColors').innerHTML=Object.entries(COL).map(([k,v])=>`<button class="swatch" type="button" data-k="${k}" aria-label="${v[1]}" aria-pressed="${k===col}" style="background:${v[0]}"></button>`).join('');
+  $('#cdInt').innerHTML=Object.keys(INT).map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===int}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+  function shade(hex,a){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(a>=0?v+(255-v)*a:v*(1+a))));return `rgb(${f(r)},${f(g)},${f(b)})`}
+  function draw(smoke){
+    const c=COL[col][0],hl=shade(c,.4),lo=shade(c,-.5),mid=shade(c,-.1);
+    const flame=lit?`<g class="flame"><path d="M80 30C96 54 102 72 80 98C58 72 64 54 80 30Z" fill="#ff9a3c" opacity=".4" filter="url(#cdbl)"/><path d="M80 34C93 56 98 72 80 96C62 72 67 56 80 34Z" fill="url(#cdf)"/><path d="M80 62C86 74 86 86 80 95C74 86 74 74 80 62Z" fill="#fffaf0" opacity=".95"/></g>`:'';
+    const sm=smoke?`<g class="smoke"><path d="M80 92C70 76 92 66 80 50C70 36 90 28 82 10" stroke="#d6cfe0" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/><path d="M80 94C88 80 70 70 80 58" stroke="#d6cfe0" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".4"/></g>`:'';
+    $('#cdStage').innerHTML=`<svg viewBox="0 0 160 290" aria-hidden="true"><defs>
+<linearGradient id="cdw" x1="0" x2="1"><stop offset="0" stop-color="${lo}"/><stop offset=".2" stop-color="${hl}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
+<linearGradient id="cdv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+<linearGradient id="cdb" x1="0" x2="1"><stop offset="0" stop-color="#6b5224"/><stop offset=".3" stop-color="#f4e1a8"/><stop offset=".62" stop-color="#c9a85a"/><stop offset="1" stop-color="#6b5224"/></linearGradient>
+<radialGradient id="cdg"><stop offset="0" stop-color="#ffdca4" stop-opacity=".8"/><stop offset=".5" stop-color="#ffb35a" stop-opacity=".25"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
+<radialGradient id="cdl" cx=".5" cy="0" r=".65"><stop offset="0" stop-color="#ffc77a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></radialGradient>
+<radialGradient id="cdp"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="${hl}"/></radialGradient>
+<linearGradient id="cdf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5b8cff" stop-opacity=".9"/><stop offset=".18" stop-color="#ff8a3d"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#fff6dc"/></linearGradient>
+<filter id="cdbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+${lit?'<circle class="cglow" cx="80" cy="72" r="125" fill="url(#cdg)"/>':''}
+<ellipse cx="80" cy="270" rx="64" ry="9" fill="#000" opacity=".45" filter="url(#cdbl)"/>
+<ellipse cx="80" cy="262" rx="60" ry="11" fill="url(#cdb)"/>
+<ellipse cx="80" cy="259" rx="52" ry="8" fill="#2a1a08" opacity=".55"/>
+<ellipse cx="80" cy="259" rx="52" ry="8" fill="none" stroke="#f4e1a8" stroke-opacity=".6"/>
+<ellipse cx="80" cy="232" rx="30" ry="6" fill="#1b1107"/>
+<path d="M50 232A30 6 0 0 1 110 232" fill="none" stroke="#c9a85a" stroke-width="1.5"/>
+<path d="M54 112V238C54 243 106 243 106 238V112Z" fill="url(#cdw)"/>
+<path d="M54 112V238C54 243 106 243 106 238V112Z" fill="url(#cdv)"/>
+${lit?'<path d="M54 112V238C54 243 106 243 106 238V112Z" fill="url(#cdl)"/>':''}
+<path d="M56 112V150C56 158 62 158 62 150V118Z" fill="${hl}" opacity=".55"/>
+<path d="M82 112V172C82 181 89 181 89 172V114Z" fill="${hl}" opacity=".5"/>
+<path d="M98 112V142C98 148 103 148 103 142V116Z" fill="${hl}" opacity=".5"/>
+<rect x="59" y="118" width="4" height="106" rx="2" fill="#fff" opacity=".14"/>
+<path d="M54 226V239C54 243 106 243 106 239V226C98 232 62 232 54 226Z" fill="#000" opacity=".28"/>
+<path d="M50 232A30 6 0 0 0 110 232L116 258H44Z" fill="url(#cdb)"/>
+<path d="M50 232A30 6 0 0 0 110 232" fill="none" stroke="#f4e1a8" stroke-opacity=".85" stroke-width="1.3"/>
+<ellipse cx="80" cy="112" rx="26" ry="7" fill="${hl}"/>
+<ellipse cx="80" cy="112.5" rx="19" ry="4.6" fill="${lit?'url(#cdp)':mid}"/>
+<path d="M80 112C80 104 82 100 80 94" stroke="#1a1410" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+${flame}${sm}</svg>`;
+  }
+  function msg(){$('#cdMsg').textContent=lit?`${COL[col][1]}. ${INT[int]}`:''}
+  function timeTick(){const s=Math.floor((Date.now()-t0)/1000);$('#cdBtn').textContent=`Blow it out (${Math.floor(s/60)}:${String(s%60).padStart(2,'0')})`}
+  $('#cdColors').addEventListener('click',e=>{const b=e.target.closest('.swatch');if(!b)return;col=b.dataset.k;$$('#cdColors .swatch').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();msg()});
+  $('#cdInt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;int=b.dataset.k;$$('#cdInt .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));msg()});
+  $('#cdBtn').addEventListener('click',()=>{
+    lit=!lit;draw(!lit);
+    if(lit){t0=Date.now();timeTick();timer=setInterval(timeTick,1000);Sound.chime(329.63,.12);msg()}
+    else{clearInterval(timer);$('#cdBtn').textContent='Light the candle';$('#cdMsg').textContent='The smoke carries it up. It is done.'}
+  });
+  draw();
+})();
+
+/* ---------- shadow quiz ---------- */
+(function(){
+  const AR={
+    alchemist:{n:"The Alchemist",d:"You turn pain into material. Where others see wreckage, you see raw gold. You change slowly, completely, and quietly.",g:"Your gift is transformation.",s:"Your shadow is mistaking suffering for progress."},
+    keeper:{n:"The Keeper of Secrets",d:"You hold other people’s truths like water in cupped hands. Loyal to the bone and nearly impossible to read.",g:"Your gift is depth and loyalty.",s:"Your shadow is silence hardening into distance."},
+    phoenix:{n:"The Phoenix",d:"You’ve ended and begun more times than anyone knows. Every fall taught you how to rise lighter.",g:"Your gift is resilience.",s:"Your shadow is burning bridges to prove you can rebuild."},
+    siren:{n:"The Siren",d:"Magnetic and unhurried. You draw people in without trying, and you remember exactly who stayed.",g:"Your gift is magnetism.",s:"Your shadow is testing people to see if they’ll leave."}
+  };
+  const Q=[
+    ["It’s 2 a.m. and you can’t sleep. What’s keeping you up?",["A plan I keep rearranging until it’s perfect","A conversation I’m still replaying","The urge to start over somewhere new","Someone I’m pretending not to wait for"]],
+    ["Someone betrays you. You…",["Study what happened until it becomes wisdom","Say nothing, and never trust them the same way","Walk away completely and rebuild","Let them see exactly what they lost"]],
+    ["Your ideal evening is…",["A project that absorbs me for hours","One deep conversation with one person","Somewhere I’ve never been","A room where every eye finds me, and I choose one"]],
+    ["What do people misunderstand about you?",["That I’m calm. There’s a lot happening beneath","That I’m cold. I just guard what matters","That I’m fine. I’ve survived a lot","That I’m confident. I’m just good at stillness"]],
+    ["Choose a place.",["A laboratory of old books and candles","A locked room with one window","A cliff at sunrise","A candlelit balcony above the sea"]],
+    ["When you love someone, you…",["Try to understand every part of them","Protect them without telling them","Give everything, and trust yourself to survive it","Make them feel like the only person alive"]],
+    ["Your favourite kind of power is…",["Knowing how things work","Knowing what others don’t","Being unbreakable","Being unforgettable"]],
+    ["Choose a final line.",["I change on purpose.","I remember everything.","I rise anyway.","I’m worth the wait."]]
+  ];
+  const KEYS=['alchemist','keeper','phoenix','siren'];
+  const box=$('#qzBox');let qi=0,score;
+  function start(){qi=0;score={alchemist:0,keeper:0,phoenix:0,siren:0};ask()}
+  function prog(){return `<div class="qprog" aria-hidden="true">${Q.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div>`}
+  function ask(){
+    box.innerHTML=prog()+`<p class="qq"></p><div class="qopts"></div>`;
+    $('.qq',box).textContent=Q[qi][0];
+    const o=$('.qopts',box);
+    Q[qi][1].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='qopt';b.textContent=t;b.addEventListener('click',()=>{score[KEYS[i]]++;Sound.pick();qi++;qi<Q.length?ask():result()});o.appendChild(b)});
+    const f=$('.qopt',box);if(qi>0&&f)f.focus({preventScroll:true});
+  }
+  function result(){
+    const top=KEYS.slice().sort((a,b)=>score[b]-score[a])[0],a=AR[top];
+    box.innerHTML=`<div class="qres"><div id="qzSig"></div><div><h3></h3><p class="d"></p><p class="gs g"></p><p class="gs s"></p></div></div><div class="bars">${KEYS.map(k=>`<div class="bar"><span>${AR[k].n}</span><span class="t"><i data-w="${score[k]/Q.length*100}"></i></span></div>`).join('')}</div><div class="row"><button class="btn" id="qzAgain" type="button">Take it again</button><button class="btn ghost" id="qzCopy" type="button">Copy my result</button></div><p class="note" id="qzMsg"></p>`;
+    $('h3',box).textContent=a.n;$('.d',box).textContent=a.d;$('.g',box).textContent=a.g;$('.s',box).textContent=a.s;
+    $('#qzSig').innerHTML=sigilSvg(a.n,150,false);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.bar i',box).forEach(i=>i.style.width=i.dataset.w+'%')));
+    $('#qzAgain').addEventListener('click',start);
+    $('#qzCopy').addEventListener('click',async()=>{const t=`My shadow is ${a.n}. ${a.d}`;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}$('#qzMsg').textContent=ok?'Copied.':'Copy isn’t available here. Select the text above instead.'});
+    Sound.chime(293.66,.12);
+  }
+  start();
+})();
+
+/* ---------- deeper bond reading ---------- */
+(function(){
+  const ORDER=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const CUT=[[1,20,'Aquarius'],[2,19,'Pisces'],[3,21,'Aries'],[4,20,'Taurus'],[5,21,'Gemini'],[6,21,'Cancer'],[7,23,'Leo'],[8,23,'Virgo'],[9,23,'Libra'],[10,23,'Scorpio'],[11,22,'Sagittarius'],[12,22,'Capricorn']];
+  const sign=d=>{const m=d.getMonth()+1,day=d.getDate();let s='Capricorn';for(const c of CUT)if(m>c[0]||(m===c[0]&&day>=c[1]))s=c[2];return s};
+  const EL=['Fire','Earth','Air','Water'],MO=['Cardinal','Fixed','Mutable'];
+  const EPAIR={'Fire-Fire':"Two flames: dazzling and quick to burn. Keep each other warm, not blinded.",'Earth-Fire':"Fire wants to move and earth wants to build. The warmth is real when you meet in the middle.",'Air-Fire':"Air feeds fire. Conversation sparks adventure, and you inspire each other.",'Fire-Water':"Steam and smoke. Intense, dramatic, and unforgettable if you can stay in the same room.",'Earth-Earth':"Slow, steady, loyal. You build a life that stays standing.",'Air-Earth':"Ideas meet practicality. One dreams and one drafts the plan. Learn to enjoy both.",'Earth-Water':"Soil and rain. Nourishing, fertile, and quietly deep.",'Air-Air':"Endless talk and shared curiosity. Remember to land sometimes.",'Air-Water':"Thought meets feeling. You misread each other easily and understand each other beautifully when you try.",'Water-Water':"A shared tide. You feel each other before you speak. Watch for drowning in each other’s moods."};
+  const MPAIR={'Cardinal-Cardinal':"Both want to lead, so decide who leads what.",'Cardinal-Fixed':"One starts and one sustains. A strong team.",'Cardinal-Mutable':"One sets the direction and one adapts. Flexible and fast.",'Fixed-Fixed':"Immovable loyalty and immovable opinions.",'Fixed-Mutable':"One anchors and one flows. Calming for both.",'Mutable-Mutable':"Adaptable and playful. Follow-through is the challenge."};
+  const ASP=["The same sign: a mirror. You see yourself in them, flaws included.","Neighbours on the wheel: so close, so different. Each carries what the other lacks.","A sextile: easy friendship and a mild, steady spark.","A square: friction that generates heat. Never boring.","A trine: natural flow. Things come easily, almost suspiciously.","A quincunx: awkward and always adjusting. It takes deliberate effort.","Opposites: magnetic, mirrored, and impossible to ignore."];
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const life=d=>{let n=[...`${d.getFullYear()}${d.getMonth()+1}${d.getDate()}`].reduce((a,c)=>a+ +c,0);while(n>9)n=[...String(n)].reduce((a,c)=>a+ +c,0);return n};
+  const pairKey=(a,b,arr)=>[a,b].sort((x,y)=>arr.indexOf(x)-arr.indexOf(y)).join('-');
+  $('#dpA').value='';$('#dpB').value='';
+  $('#dpGo').addEventListener('click',()=>{
+    const va=$('#dpA').value,vb=$('#dpB').value,msg=$('#dpMsg'),out=$('#dpOut');
+    if(!va||!vb){msg.className='note bad';msg.textContent='Enter both birth dates first.';return}
+    msg.className='note';msg.textContent='';
+    const A=parseDay(va),B=parseDay(vb),sa=sign(A),sb=sign(B),ia=ORDER.indexOf(sa),ib=ORDER.indexOf(sb);
+    const ea=EL[ia%4],eb=EL[ib%4],ma=MO[ia%3],mb=MO[ib%3],dist=Math.min(Math.abs(ia-ib),12-Math.abs(ia-ib));
+    const ek=pairKey(ea,eb,EL),mk=pairKey(ma,mb,MO);
+    const baseMap={'Fire-Fire':82,'Earth-Fire':55,'Air-Fire':78,'Fire-Water':48,'Earth-Earth':82,'Air-Earth':52,'Earth-Water':78,'Air-Air':82,'Air-Water':55,'Water-Water':82};
+    const la=life(A),lb=life(B),lp=(la===lb||la+lb===10)?5:0;
+    const love=clamp(baseMap[ek]+(dist===6?10:dist===4?4:dist===3?-2:0)+lp,30,98);
+    const fr=clamp(30+(dist===3?28:0)+(dist===6?22:0)+(dist===0?18:0)+(ma===mb&&ma!=='Mutable'?12:0)+((ek==='Fire-Water'||ek==='Air-Earth')?8:0),12,96);
+    const friend=clamp(60+({0:10,1:5,2:18,3:-4,4:16,5:-8,6:6}[dist])+(ea===eb?8:0)+lp,35,98);
+    const pa=phaseOf(moonAge(A))[1].toLowerCase(),pb=phaseOf(moonAge(B))[1].toLowerCase();
+    const tier=love>=85?'A rare, deep pull.':love>=70?'A strong, rewarding bond.':love>=55?'Worth the effort.':'A lesson in disguise.';
+    out.hidden=false;
+    out.innerHTML=`<h3></h3><div class="meters"></div><p class="e"></p><p class="m"></p><p class="a"></p><p class="mn"></p><p class="ln"></p>`;
+    $('h3',out).textContent=`${sa} and ${sb}. ${tier}`;
+    const mt=$('.meters',out);
+    [['Love',love,''],['Friendship',friend,''],['Friction',fr,'fr']].forEach(([n,v,c])=>{const d=document.createElement('div');d.className='meter '+c;d.innerHTML=`<span>${n}</span><span class="t"><i data-w="${v}"></i></span><b>${v}</b>`;mt.appendChild(d)});
+    $('.e',out).textContent=`${ea} and ${eb}. ${EPAIR[ek]}`;
+    $('.m',out).textContent=`${ma} and ${mb}. ${MPAIR[mk]}`;
+    $('.a',out).textContent=ASP[dist];
+    $('.mn',out).textContent=`You were born under a ${pa}. They were born under a ${pb}.`;
+    $('.ln',out).textContent=`Your life path is ${la}, theirs is ${lb}.${lp?' Those numbers complete each other.':''}`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.meter i',out).forEach(i=>i.style.width=i.dataset.w+'%')));
+    Sound.chime(349.23,.1);
+  });
+})();
+
+/* ---------- seer chat ---------- */
+(function(){
+  const log=$('#chat'),inp=$('#seerIn'),send=$('#seerSend'),hear=$('#seerHear'),note=$('#seerNote');
+  let sample=null,tts=null,hist=[],busy=false,last='';
+  const SYS="You are the Seer, a mystical, warm, slightly sly oracle speaking to a Scorpio visitor. Reply in two to four sentences, under 70 words, with imagery of moons, water, shadows and stars. Never claim certainty about the future. Give no medical, legal or financial advice. If the visitor sounds genuinely distressed, drop the act and kindly encourage them to reach out to someone they trust or a local crisis line. Plain text only, no markdown.";
+  document.addEventListener('caps',async()=>{
+    sample=sampleFn;try{if(window.claude&&claude.use)tts=await claude.use('tts')}catch(e){}
+    if(!sample)note.textContent='The seer’s voice can’t be reached in this view, so she will answer with the cards instead.';
+  });
+  function add(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  add('seer','Come closer. Ask what you came to ask, and I will tell you what the water shows.');
+  async function ask(){
+    const q=inp.value.trim();if(!q||busy)return;
+    inp.value='';busy=true;send.disabled=true;note.textContent=sample?'':'The seer’s voice can’t be reached in this view, so she will answer with the cards instead.';
+    add('you',q);hist.push({role:'user',content:q});
+    const bubble=add('seer','…');let reply='';
+    if(sample){
+      try{
+        let msgs=hist.slice(-8);while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+        msgs=msgs.map((m,i)=>i===0?{role:'user',content:SYS+'\n\nThe visitor says: '+m.content}:m);
+        const res=await sample(msgs,{cache:false,modelTier:'quick',onText:u=>{bubble.textContent=u.text;log.scrollTop=log.scrollHeight}});
+        reply=(res&&res.text)||'';
+      }catch(e){
+        if(e&&e.code==='rate_limited')note.textContent='The seer needs a moment. The cards will answer for now.';
+        else if(e&&e.code==='not_granted'){sample=null;note.textContent='Permission was declined, so the seer will answer with the cards.'}
+      }
+    }
+    if(!reply){const i=Math.floor(Math.random()*22),rev=Math.random()<.3;reply=`${TAROT[i][0]}${rev?', reversed,':''} rises for you. ${TAROT[i][rev?2:1]}`}
+    bubble.textContent=reply;hist.push({role:'assistant',content:reply});last=reply;
+    if(tts)hear.hidden=false;
+    Sound.chime(440,.07);busy=false;send.disabled=false;inp.focus();log.scrollTop=log.scrollHeight;
+  }
+  send.addEventListener('click',ask);inp.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+  hear.addEventListener('click',()=>{if(tts&&last)tts.speak(last,{voice:'airy',rate:.9}).catch(()=>{})});
+})();
+
+</script>
+</body>
+</html>
